@@ -1,0 +1,27 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "Faruk Valjevac",
+    "url": "https://faruk-valjevac.at"
+  },
+  "metadata": {
+    "description": "Skills for coding agents: an accurate AGENTS.md from your codebase, and features shipped from user story to merged pull request.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "agents-md-from-codebase",
+      "description": "Reads your repository and writes a short, accurate AGENTS.md with tested commands, a folder map, conventions, pitfalls and a definition of done.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/agents-md-from-codebase"]
+    },
+    {
+      "name": "github-story-to-merge",
+      "description": "Takes a feature from user story to merged code on GitHub: sub-issues on a project board, one branch per issue, PRs that close them, green CI, squash merge and cleanup.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/github-story-to-merge"]
+    }
+  ]
+}

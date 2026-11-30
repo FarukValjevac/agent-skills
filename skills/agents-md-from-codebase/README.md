@@ -1,0 +1,69 @@
+# agents-md-from-codebase
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](SKILL.md)
+
+An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that reads your repository and writes a short, accurate `AGENTS.md`, so coding agents know your project from the first message.
+
+Coding agents such as Claude Code, Cursor, Codex and GitHub Copilot read `AGENTS.md` at the start of every task. Without it they guess: they run the wrong test command, put code in the wrong folder and break rules nobody told them about. Writing the file by hand takes time, and it goes stale as the project changes. This skill builds it from what is actually in the repo, and refreshes it when it falls behind.
+
+## What you get
+
+An `AGENTS.md` of about 150 lines or less, with:
+
+- **Commands** that were found in the repo and run before they were written down: install, test, a single test, lint, build, run.
+- **A map** of the important folders, one line each.
+- **Conventions** taken from your linter configs, test layout and git history.
+- **Traps** that cost agents time: generated files, required services, flags that fail the build.
+- **A definition of done:** the checks that must pass before an agent may say it has finished.
+
+Anything the skill could not confirm is marked `TODO(confirm):` instead of guessed.
+
+## Installation
+
+In Claude Code, from the [agent-skills](../../README.md) marketplace:
+
+```
+/plugin marketplace add FarukValjevac/agent-skills
+/plugin install agents-md-from-codebase@agent-skills
+```
+
+Or copy this folder into `~/.claude/skills/agents-md-from-codebase` (all projects) or `.claude/skills/agents-md-from-codebase` (one project). See the [main README](../../README.md#installation) for other agents.
+
+## Usage
+
+Ask in your own words, for example:
+
+> Write an AGENTS.md for this project so coding agents understand it.
+
+> Our AGENTS.md is out of date. Refresh it against the current code.
+
+The agent then reads the README, the build files, the CI workflows, the linter configs and the git history, runs the commands it is about to document (asking first if they are slow or need services), and writes the file. It does not commit.
+
+**Example.** On a Java 25 / Spring Boot project, the skill turned an existing 49-line `AGENTS.md`, which still described a build that "would exist later", into a 106-line file with the real Maven commands, how to run a single unit and integration test, the CI jobs, and traps such as `-Werror` and integration tests that fail instead of skipping when Docker is not running. It kept the author's own rules and flagged a planning document that agents were told to read first but that was out of date.
+
+## Contents
+
+```
+.
+├── SKILL.md                 # instructions the agent follows
+└── references/
+    └── template.md          # AGENTS.md structure and a pre-handover checklist
+```
+
+## Requirements
+
+None beyond an agent that can read files and run shell commands in your repository. Works with any language that has ordinary build files (`package.json`, `pyproject.toml`, `pom.xml`, `build.gradle`, `*.csproj`, `go.mod`, `Cargo.toml` and others).
+
+## Related
+
+- [github-story-to-merge](../github-story-to-merge/): plan a feature as a user story and take each sub-issue from branch to merged pull request.
+- [AGENTS.md](https://agents.md): the open format this skill writes.
+
+## Contributing
+
+See the [main README](../../README.md#contributing).
+
+## License
+
+[MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

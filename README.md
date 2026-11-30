@@ -1,0 +1,80 @@
+# agent-skills
+
+[![validate](https://github.com/FarukValjevac/agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/FarukValjevac/agent-skills/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Skills for coding agents such as Claude Code, Cursor, Codex and GitHub Copilot. Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) format: instructions the agent loads when a request fits, plus scripts and references it reads only when needed.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [agents-md-from-codebase](skills/agents-md-from-codebase/) | Reads your repository and writes a short, accurate `AGENTS.md`: tested commands, a folder map, conventions, known pitfalls and a definition of done. Refreshes an existing one instead of starting over. |
+| [github-story-to-merge](skills/github-story-to-merge/) | Takes a feature from user story to merged code on GitHub: sub-issues on a project board, one branch per issue, prefixed commits, a pull request that closes the issue, green CI, squash merge and cleanup. |
+
+They work well together: the first tells the agent how your project is built and checked, the second how changes get from an idea to `main`.
+
+## Installation
+
+### Claude Code (plugin marketplace)
+
+Add this repository as a marketplace once, then install the skills you want:
+
+```
+/plugin marketplace add FarukValjevac/agent-skills
+/plugin install agents-md-from-codebase@agent-skills
+/plugin install github-story-to-merge@agent-skills
+```
+
+### Claude Code (manual)
+
+Copy a skill folder into your personal skills (every project) or into one project:
+
+```sh
+git clone https://github.com/FarukValjevac/agent-skills.git
+cp -R agent-skills/skills/agents-md-from-codebase ~/.claude/skills/     # every project
+cp -R agent-skills/skills/agents-md-from-codebase .claude/skills/       # this project only
+```
+
+Start a new session; skills load automatically when a request fits.
+
+### Other agents
+
+The skills are plain Markdown and shell scripts. For agents that support the Agent Skills format, copy the skill folder into their skills directory. For agents that don't, add the contents of the skill's `SKILL.md` to the agent's rules or custom instructions, and keep any scripts in the project.
+
+## Repository layout
+
+```
+.
+├── skills/
+│   ├── agents-md-from-codebase/   # SKILL.md, README.md, references/
+│   └── github-story-to-merge/     # SKILL.md, README.md, scripts/, references/
+├── .claude-plugin/
+│   └── marketplace.json           # makes the repo installable with /plugin
+└── .github/
+    ├── workflows/validate.yml     # CI for every push and pull request
+    └── scripts/validate_skills.py
+```
+
+Every skill has its own README with usage, requirements and examples.
+
+## Quality checks
+
+CI runs on every push and pull request:
+
+- **Skill check** (`.github/scripts/validate_skills.py`): every skill has a `SKILL.md` whose `name` matches its folder, a description within the length limit, no broken links to its own files, and an entry in the marketplace.
+- **Shell lint:** `shellcheck` on every script.
+
+Run the skill check locally with `python3 .github/scripts/validate_skills.py`.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+- **A skill did the wrong thing?** Open an issue with the agent you used, your language or build tool, what you asked and what happened.
+- **New skill?** Add a folder under `skills/` with a `SKILL.md` (lowercase, hyphenated name that matches the folder) and a README, list it in `.claude-plugin/marketplace.json`, and make sure the skill check passes.
+- Keep `SKILL.md` short: the agent loads it every time the skill fires. Put details in `references/` and link to them.
+
+## License
+
+[MIT](LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

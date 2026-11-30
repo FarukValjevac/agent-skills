@@ -1,0 +1,97 @@
+# github-story-to-merge
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](SKILL.md)
+
+An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that takes a feature from user story to merged code on GitHub, the way a disciplined team works: small issues, one branch each, reviewed pull requests, green CI and nothing left behind.
+
+Coding agents write code quickly but often work untidily: everything on one branch, vague commit messages, pull requests without context, issues that never get closed. This skill gives the agent a fixed, traceable way of working, so every change can be followed from the issue to the merge.
+
+## What it does
+
+1. **Learns the repository's conventions first:** labels, issue titles, commit style, PR templates and the existing project board. Those win over the defaults.
+2. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
+3. **Works each sub-issue in a loop:**
+   - moves it to *In progress*,
+   - creates a branch from an up-to-date default branch (`42-us-07-02-short-slug`),
+   - makes the change and runs the project's own checks locally,
+   - commits with a prefix (`feat:`, `fix:`, `docs:` …),
+   - opens a pull request with `Closes #42`,
+   - waits for CI and fixes failures on the same branch,
+   - squash-merges with a prefixed title, if you allowed merging,
+   - deletes the branch locally and on GitHub, and moves the issue to *Done*.
+4. **Closes the story** once every sub-issue is merged and every acceptance criterion is met.
+
+### Safety rules
+
+- Asks before anything irreversible: merging, force-pushing, deleting branches or closing issues it did not create.
+- Never merges on red CI and never skips hooks or checks.
+- Never commits directly on the default branch.
+- Reports failures with the output instead of marking work as done.
+- Keeps secrets, `.env` contents and customer data out of issues, commits and pull requests.
+
+## Installation
+
+In Claude Code, from the [agent-skills](../../README.md) marketplace:
+
+```
+/plugin marketplace add FarukValjevac/agent-skills
+/plugin install github-story-to-merge@agent-skills
+```
+
+Or copy this folder into `~/.claude/skills/github-story-to-merge` (all projects) or `.claude/skills/github-story-to-merge` (one project). See the [main README](../../README.md#installation) for other agents.
+
+## Requirements
+
+- [GitHub CLI](https://cli.github.com) (`gh`), logged in with the `repo` and `project` scopes:
+  ```sh
+  gh auth login
+  gh auth refresh -s project
+  ```
+- [`jq`](https://jqlang.github.io/jq/) for the board script.
+- A GitHub project board with a `Status` field (for example *Backlog, Ready, In progress, In review, Done*). Other column names work too; the script lists the ones your board has.
+
+## Usage
+
+Describe the feature and say how far the agent may go:
+
+> Plan and deliver this as a user story on project board #7: customers can export their invoices as CSV. Stop at the pull requests, don't merge.
+
+> Continue with the next sub-issue of US-07 and merge it when CI is green.
+
+### Scripts
+
+The agent uses these, and you can run them yourself:
+
+```sh
+# Move issues on a board by status name
+scripts/board-status.sh <owner> <project-number> "In review" 42 43
+
+# Tick a story's acceptance criteria, close it and move it to Done
+# (refuses while sub-issues are still open)
+scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-number>
+```
+
+## Contents
+
+```
+.
+├── SKILL.md                  # instructions the agent follows
+├── scripts/
+│   ├── board-status.sh       # move issues between board columns
+│   └── close-story.sh        # close a finished user story
+└── references/
+    └── templates.md          # story, sub-issue and PR templates, commit prefixes, branch names
+```
+
+## Related
+
+- [agents-md-from-codebase](../agents-md-from-codebase/): writes an accurate `AGENTS.md`, so the agent knows your project's commands and conventions before it starts.
+
+## Contributing
+
+See the [main README](../../README.md#contributing).
+
+## License
+
+[MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

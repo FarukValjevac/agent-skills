@@ -1,0 +1,16 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check skill files and marketplace
+        run: python3 .github/scripts/validate_skills.py
+      - name: Lint shell scripts
+        run: shellcheck skills/*/scripts/*.sh
