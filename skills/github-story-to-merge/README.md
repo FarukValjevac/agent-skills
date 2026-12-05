@@ -7,6 +7,14 @@ An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that takes 
 
 Coding agents write code quickly but often work untidily: everything on one branch, vague commit messages, pull requests without context, issues that never get closed. This skill gives the agent a fixed, traceable way of working, so every change can be followed from the issue to the merge.
 
+## Quick start
+
+1. Install the skill and log in with `gh` (see [Requirements](#requirements)).
+2. Open your repository in your coding agent.
+3. Type one prompt that **describes the feature and how far to go**, for example:
+   **"Plan this as a user story on board #7 and stop at the pull requests: customers can export invoices as CSV."**
+4. Review the story and sub-issues it creates, then let it continue: it works one sub-issue at a time and stops where you told it to.
+
 ## What it does
 
 1. **Learns the repository's conventions first:** labels, issue titles, commit style, PR templates and the existing project board. Those win over the defaults.
