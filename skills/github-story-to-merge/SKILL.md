@@ -16,7 +16,7 @@ Before creating anything, read what already exists and follow it over the defaul
 - `gh label list`, `gh issue list --state all --limit 20`: existing labels, title style, story numbering.
 - `git log --oneline -20`: commit prefix style.
 - `.github/` (PR template, workflows), `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`.
-- `gh project list --owner <owner>`: is there a board already?
+- `gh project list --owner <owner>`: is there a board already? If not, or if it has no *Sprint Board 🚀* view, run `scripts/setup-board.sh <owner>/<repo> [<project-number>]`. It creates or prepares the board: status columns, the `User Story` and `Issue` labels, a *Sprint Board 🚀* view that shows only user stories, and a *My items 👨🏻‍💻* table. Running it again changes nothing that is already set up.
 
 Ask the user only what you cannot find: which board to use, and whether to assign issues to them.
 
@@ -33,6 +33,8 @@ Split it into **sub-issues** that each fit one pull request (roughly under 300 c
 - Body: Work, acceptance criteria, how to verify.
 - Link each as a real sub-issue of the story: `gh api repos/{owner}/{repo}/issues/<story>/sub_issues -X POST -F sub_issue_id=<sub issue id>` (the numeric `id` from `gh api repos/{owner}/{repo}/issues/<n> -q .id`, not the number).
 - Add every issue to the board: `gh project item-add <project-number> --owner <owner> --url <issue url>`.
+
+The sprint board shows only user stories, so keep the story's status current as well as the sub-issues': *Ready* once planned, *In progress* when its first sub-issue starts, *In review* while its last pull request waits, *Done* through `scripts/close-story.sh`.
 
 Show the user the plan (story plus sub-issue titles) before starting work if the feature is larger than three sub-issues.
 
@@ -67,6 +69,7 @@ When every sub-issue is merged, run `scripts/close-story.sh <story-number>`: it 
 
 ## Scripts
 
+- `scripts/setup-board.sh <owner>/<repo> [<project-number>]`: creates a board (or prepares an existing one) as a sprint board of user stories. Keeps existing columns, items and views.
 - `scripts/board-status.sh <owner> <project-number> "<Status>" <issue-number>...`: moves issues on a GitHub project board by status name. It looks up the board, the `Status` field and the option ids itself.
 - `scripts/close-story.sh <owner>/<repo> <owner> <project-number> <story-number>`: ticks the story's checkboxes, closes it, moves it to Done.
 

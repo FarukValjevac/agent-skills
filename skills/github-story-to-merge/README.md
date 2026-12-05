@@ -18,8 +18,9 @@ Coding agents write code quickly but often work untidily: everything on one bran
 ## What it does
 
 1. **Learns the repository's conventions first:** labels, issue titles, commit style, PR templates and the existing project board. Those win over the defaults.
-2. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
-3. **Works each sub-issue in a loop:**
+2. **Sets up the board** if it is missing or incomplete, as a sprint board of user stories (see [The sprint board](#the-sprint-board)).
+3. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
+4. **Works each sub-issue in a loop:**
    - moves it to *In progress*,
    - creates a branch from an up-to-date default branch (`42-us-07-02-short-slug`),
    - makes the change and runs the project's own checks locally,
@@ -28,7 +29,36 @@ Coding agents write code quickly but often work untidily: everything on one bran
    - waits for CI and fixes failures on the same branch,
    - squash-merges with a prefixed title, if you allowed merging,
    - deletes the branch locally and on GitHub, and moves the issue to *Done*.
-4. **Closes the story** once every sub-issue is merged and every acceptance criterion is met.
+5. **Closes the story** once every sub-issue is merged and every acceptance criterion is met.
+
+### The sprint board
+
+The board shows outcomes, not tasks. `scripts/setup-board.sh` gives it two views:
+
+| View | Layout | Shows |
+|---|---|---|
+| *Sprint Board 🚀* | Board with the columns *Backlog, Ready, In progress, In review, Done* | Only issues labelled `User Story`. Each card shows assignees, labels, linked pull requests and sub-issue progress (for example 2/5) |
+| *My items 👨🏻‍💻* | Table | The user stories assigned to you |
+
+Sub-issues are on the board too, with their own status, but the views filter them out. You follow a story's work through its progress bar on the card, and open the story to see each sub-issue.
+
+A story moves through the columns like this:
+
+| Column | When |
+|---|---|
+| *Ready* | The story and its sub-issues are planned |
+| *In progress* | The first sub-issue is being worked on |
+| *In review* | The last sub-issue's pull request is waiting for review or CI |
+| *Done* | Every sub-issue is merged and the acceptance criteria are met (`close-story.sh`) |
+
+Set it up yourself, or let the agent do it on first use:
+
+```sh
+scripts/setup-board.sh <owner>/<repo>        # create "@<owner>'s <repo>" and link it to the repository
+scripts/setup-board.sh <owner>/<repo> 7      # prepare existing board #7
+```
+
+On an existing board it keeps your columns, items and views. It adds the missing columns, labels and views, and running it again changes nothing.
 
 ### Safety rules
 
@@ -57,7 +87,7 @@ Or copy this folder into `~/.claude/skills/github-story-to-merge` (all projects)
   gh auth refresh -s project
   ```
 - [`jq`](https://jqlang.github.io/jq/) for the board script.
-- A GitHub project board with a `Status` field (for example *Backlog, Ready, In progress, In review, Done*). Other column names work too; the script lists the ones your board has.
+- A GitHub project board, or none: `scripts/setup-board.sh` creates one. An existing board keeps its columns and items; the script adds what is missing. Other column names work too; `board-status.sh` lists the ones your board has.
 
 ## How to start
 
@@ -85,6 +115,9 @@ What happens after the prompt:
 The agent uses these, and you can run them yourself:
 
 ```sh
+# Create a sprint board for the repository, or prepare an existing one (#7)
+scripts/setup-board.sh <owner>/<repo> [7]
+
 # Move issues on a board by status name
 scripts/board-status.sh <owner> <project-number> "In review" 42 43
 
@@ -99,6 +132,7 @@ scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-numb
 .
 ├── SKILL.md                  # instructions the agent follows
 ├── scripts/
+│   ├── setup-board.sh        # create or prepare the sprint board
 │   ├── board-status.sh       # move issues between board columns
 │   └── close-story.sh        # close a finished user story
 └── references/
