@@ -7,6 +7,13 @@ An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that reads 
 
 Coding agents such as Claude Code, Cursor, Codex and GitHub Copilot read `AGENTS.md` at the start of every task. Without it they guess: they run the wrong test command, put code in the wrong folder and break rules nobody told them about. Writing the file by hand takes time, and it goes stale as the project changes. This skill builds it from what is actually in the repo, and refreshes it when it falls behind.
 
+## Quick start
+
+1. Install the skill (see [Installation](#installation)).
+2. Open your project in your coding agent.
+3. Type one prompt: **"Write an AGENTS.md for this project."** (or "Refresh our AGENTS.md")
+4. Review the new `AGENTS.md` and commit it yourself. The skill never commits.
+
 ## What you get
 
 An `AGENTS.md` of about 150 lines or less, with:
@@ -32,7 +39,7 @@ Or copy this folder into `~/.claude/skills/agents-md-from-codebase` (all project
 
 ## Usage
 
-Ask in your own words, for example:
+The entry point is one prompt in your own words, for example:
 
 > Write an AGENTS.md for this project so coding agents understand it.
 
