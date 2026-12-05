@@ -59,6 +59,7 @@ None beyond an agent that can read files and run shell commands in your reposito
 
 - [github-story-to-merge](../github-story-to-merge/): plan a feature as a user story and take each sub-issue from branch to merged pull request.
 - [AGENTS.md](https://agents.md): the open format this skill writes.
+- [Write-up on faruk-valjevac.at](https://www.faruk-valjevac.at/work/agents-md-from-codebase/): the problem, the decisions behind the skill and what came out of it.
 
 ## Contributing
 
