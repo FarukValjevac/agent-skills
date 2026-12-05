@@ -51,13 +51,26 @@ Or copy this folder into `~/.claude/skills/github-story-to-merge` (all projects)
 - [`jq`](https://jqlang.github.io/jq/) for the board script.
 - A GitHub project board with a `Status` field (for example *Backlog, Ready, In progress, In review, Done*). Other column names work too; the script lists the ones your board has.
 
-## Usage
+## How to start
 
-Describe the feature and say how far the agent may go:
+The entry point is one prompt: **describe the feature in your own words and say how far the agent may go.** Everything
+else (the user story, acceptance criteria, sub-issues, board, branches and pull requests) is created from that.
 
 > Plan and deliver this as a user story on project board #7: customers can export their invoices as CSV. Stop at the pull requests, don't merge.
 
+> Plan this as a user story, show me the plan and wait for my go.
+
+You can also continue an existing story:
+
 > Continue with the next sub-issue of US-07 and merge it when CI is green.
+
+In Claude Code you can call it explicitly with `/github-story-to-merge`; otherwise it loads when your request fits.
+
+What happens after the prompt:
+
+1. It reads the repository's conventions and asks only what it cannot find (which board, whether to assign you).
+2. It creates the story and sub-issues. If there are more than three sub-issues, it shows you the plan before it starts.
+3. It works the sub-issues one by one and stops where you told it to: after planning, at the pull requests, or after merging.
 
 ### Scripts
 

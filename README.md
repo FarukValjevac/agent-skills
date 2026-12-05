@@ -10,7 +10,7 @@ Skills for coding agents such as Claude Code, Cursor, Codex and GitHub Copilot. 
 | Skill | What it does | Write-up |
 |---|---|---|
 | [agents-md-from-codebase](skills/agents-md-from-codebase/) | Reads your repository and writes a short, accurate `AGENTS.md`: tested commands, a folder map, conventions, known pitfalls and a definition of done. Refreshes an existing one instead of starting over. | [problem, decisions, results](https://www.faruk-valjevac.at/work/agents-md-from-codebase/) |
-| [github-story-to-merge](skills/github-story-to-merge/) | Takes a feature from user story to merged code on GitHub: sub-issues on a project board, one branch per issue, prefixed commits, a pull request that closes the issue, green CI, squash merge and cleanup. | [problem, decisions, results](https://www.faruk-valjevac.at/work/github-story-to-merge/) |
+| [github-story-to-merge](skills/github-story-to-merge/) | Describe a feature in plain words and it takes it from user story to merged code on GitHub: sub-issues on a project board, one branch per issue, prefixed commits, a pull request that closes the issue, green CI, squash merge and cleanup. | [problem, decisions, results](https://www.faruk-valjevac.at/work/github-story-to-merge/) |
 
 They work well together: the first tells the agent how your project is built and checked, the second how changes get from an idea to `main`.
 

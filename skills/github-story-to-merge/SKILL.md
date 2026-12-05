@@ -1,6 +1,6 @@
 ---
 name: github-story-to-merge
-description: Deliver a feature on GitHub the way a disciplined team does. Plans it as a user story with sub-issues on a project board, then works one branch per sub-issue with prefixed commits, a pull request that closes the issue, green CI, a squash merge and full cleanup. Use when the user asks to plan, track or ship a feature, story or task through GitHub issues, branches and pull requests, or says "work like a team", "use the board", "one branch per issue" or similar.
+description: Turn a feature described in plain words into delivered code on GitHub. From one prompt it plans a user story with acceptance criteria and sub-issues on a project board, then works one branch per sub-issue with prefixed commits, a pull request that closes the issue, green CI, a merge and full cleanup. The entry point is the user describing what to build and how far to go (plan only, stop at the pull requests, or merge), or naming an existing story to continue. Use when the user asks to plan, track or ship a feature, story or task through GitHub issues, branches and pull requests, or says "work like a team", "use the board", "one branch per issue" or similar.
 ---
 
 # GitHub story to merge

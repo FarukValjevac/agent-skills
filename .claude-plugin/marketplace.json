@@ -14,14 +14,18 @@
       "description": "Reads your repository and writes a short, accurate AGENTS.md with tested commands, a folder map, conventions, pitfalls and a definition of done.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/agents-md-from-codebase"]
+      "skills": [
+        "./skills/agents-md-from-codebase"
+      ]
     },
     {
       "name": "github-story-to-merge",
-      "description": "Takes a feature from user story to merged code on GitHub: sub-issues on a project board, one branch per issue, PRs that close them, green CI, squash merge and cleanup.",
+      "description": "Describe a feature in plain words: it plans a user story with sub-issues on your board and delivers each as a branch, a pull request, green CI and a clean merge.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/github-story-to-merge"]
+      "skills": [
+        "./skills/github-story-to-merge"
+      ]
     }
   ]
 }
