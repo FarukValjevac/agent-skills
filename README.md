@@ -14,6 +14,17 @@ Skills for coding agents such as Claude Code, Cursor, Codex and GitHub Copilot. 
 
 They work well together: the first tells the agent how your project is built and checked, the second how changes get from an idea to `main`.
 
+## How to use
+
+Each skill starts from one prompt in your own words, inside the repository you want to work on:
+
+| Skill | Example prompt | What you get |
+|---|---|---|
+| agents-md-from-codebase | "Write an AGENTS.md for this project." | A tested `AGENTS.md`, uncommitted, for you to review |
+| github-story-to-merge | "Plan this as a user story on board #7 and stop at the pull requests: customers can export invoices as CSV." | A user story with sub-issues on the board, then one branch and pull request per sub-issue, up to where you said to stop |
+
+In Claude Code you can also call them directly: `/agents-md-from-codebase`, `/github-story-to-merge`.
+
 ## Installation
 
 ### Claude Code (plugin marketplace)
