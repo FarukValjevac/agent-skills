@@ -67,3 +67,4 @@ See the [main README](../../README.md#contributing).
 ## License
 
 [MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)
+- [Write-up on faruk-valjevac.at](https://www.faruk-valjevac.at/work/agents-md-from-codebase/): the problem, the decisions behind the skill and what came out of it.
