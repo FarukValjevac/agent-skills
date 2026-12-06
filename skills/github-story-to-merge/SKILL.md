@@ -17,6 +17,7 @@ Before creating anything, read what already exists and follow it over the defaul
 - `git log --oneline -20`: commit prefix style.
 - `.github/` (PR template, workflows), `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`.
 - `gh project list --owner <owner>`: is there a board already? If not, or if it has no *Sprint Board 🚀* view, run `scripts/setup-board.sh <owner>/<repo> [<project-number>]`. It creates or prepares the board: status columns, the `User Story` and `Issue` labels, a *Sprint Board 🚀* view that shows only user stories, and a *My items 👨🏻‍💻* table. Running it again changes nothing that is already set up.
+- **Leftover branches:** run `scripts/sweep-branches.sh` inside the clone. It lists local and remote branches whose tip is exactly the last commit of a merged pull request, so deleting them loses nothing; remove them with `scripts/sweep-branches.sh --delete` and tell the user which. Branches it reports as kept have newer commits: leave them and mention them.
 
 Ask the user only what you cannot find: which board to use, and whether to assign issues to them.
 
@@ -50,10 +51,14 @@ For one sub-issue at a time, in order:
 5. **Commit** with a prefix: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`. Subject in the imperative, under 72 characters, saying what changes for the user or the code.
 6. **Pull request:** `gh pr create --title "<prefix>: <subject>" --body "Closes #<n>"` plus a short summary and how it was verified. Move the issue to *In review*.
 7. **Wait for CI:** `gh pr checks --watch`. If a check fails, read the log (`gh run view --log-failed`), fix on the same branch, push, wait again. Never merge on red, never skip hooks or checks.
-8. **Merge** if the user allowed you to merge; otherwise stop here and hand over the PR link. Merge as a squash with a prefixed subject: `gh pr merge --squash --subject "<prefix>: <subject> (#<pr>)"`.
-9. **Clean up:** `git switch main && git pull --ff-only`, delete the local branch, delete the remote branch (`git push origin --delete <branch>`), `git fetch --prune`. Move the issue to *Done*.
+8. **Merge and clean up** if the user allowed you to merge; otherwise stop here and hand over the PR link. Run `scripts/merge-and-clean.sh <pr> "<prefix>: <subject>"`, then move the issue to *Done*. It:
+   - stops on merge conflicts, on a missing required approval and on requested changes; report which and wait (a requested review is a person's call, not something to work around);
+   - merges the base branch into the PR branch if the base has moved on, and waits for CI to run again on the updated branch;
+   - refuses on red CI, squash-merges with the subject plus `(#<pr>)`, switches to the default branch, pulls, and deletes the branch locally and on GitHub.
 
-`git status` must be clean and only `main` must remain before the next sub-issue starts.
+   If CI fails after the update, `git switch <branch> && git pull` before fixing, because the update commit exists only on GitHub. If the user did not allow merging, still remove the branch once they merge the PR themselves (`scripts/sweep-branches.sh --delete` does it).
+
+`git status` must be clean and only the default branch must remain locally before the next sub-issue starts.
 
 ## 3. Close the story
 
@@ -61,7 +66,7 @@ When every sub-issue is merged, run `scripts/close-story.sh <story-number>`: it 
 
 ## Rules
 
-- **Ask before the irreversible.** Creating issues and branches is fine once the user asked for this workflow. Merging, force-pushing, deleting branches you did not create, and closing issues you did not open need the user's go-ahead unless they already gave it.
+- **Ask before the irreversible.** Creating issues and branches is fine once the user asked for this workflow. Merging, force-pushing, deleting branches you did not create, and closing issues you did not open need the user's go-ahead unless they already gave it. Branches `sweep-branches.sh` finds are the exception: their work is already merged, so remove them and report it.
 - **Never on `main` directly.** If you find yourself on the default branch with changes, create the branch first, then commit.
 - **One concern per pull request.** If a review or CI fix grows into new work, open a new sub-issue.
 - **Report faithfully.** If CI is red or a criterion is unmet, say so with the output; do not mark it done.
@@ -71,6 +76,8 @@ When every sub-issue is merged, run `scripts/close-story.sh <story-number>`: it 
 
 - `scripts/setup-board.sh <owner>/<repo> [<project-number>]`: creates a board (or prepares an existing one) as a sprint board of user stories. Keeps existing columns, items and views.
 - `scripts/board-status.sh <owner> <project-number> "<Status>" <issue-number>...`: moves issues on a GitHub project board by status name. It looks up the board, the `Status` field and the option ids itself.
+- `scripts/sweep-branches.sh [--delete]`: lists (or deletes) local and remote branches left over from merged pull requests. Run it inside the clone.
+- `scripts/merge-and-clean.sh <pr-number> "<prefix>: <subject>"`: checks conflicts and reviews, updates the branch if the base moved on, waits for green CI, squash-merges, and removes the branch locally and on GitHub. Run it inside the clone.
 - `scripts/close-story.sh <owner>/<repo> <owner> <project-number> <story-number>`: ticks the story's checkboxes, closes it, moves it to Done.
 
 If the board has no `Status` field, or uses other column names, use the names it has (the script prints the available ones).

@@ -18,18 +18,20 @@ Coding agents write code quickly but often work untidily: everything on one bran
 ## What it does
 
 1. **Learns the repository's conventions first:** labels, issue titles, commit style, PR templates and the existing project board. Those win over the defaults.
-2. **Sets up the board** if it is missing or incomplete, as a sprint board of user stories (see [The sprint board](#the-sprint-board)).
-3. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
-4. **Works each sub-issue in a loop:**
+2. **Tidies up:** removes branches left over from pull requests that are already merged, locally and on GitHub. Only branches whose last commit is exactly what was merged are removed; anything with newer commits is kept and reported.
+3. **Sets up the board** if it is missing or incomplete, as a sprint board of user stories (see [The sprint board](#the-sprint-board)).
+4. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
+5. **Works each sub-issue in a loop:**
    - moves it to *In progress*,
    - creates a branch from an up-to-date default branch (`42-us-07-02-short-slug`),
    - makes the change and runs the project's own checks locally,
    - commits with a prefix (`feat:`, `fix:`, `docs:` …),
    - opens a pull request with `Closes #42`,
    - waits for CI and fixes failures on the same branch,
+   - before merging, stops on conflicts, a missing required approval or requested changes, and brings the branch up to date with the base so CI runs on what will actually land,
    - squash-merges with a prefixed title, if you allowed merging,
    - deletes the branch locally and on GitHub, and moves the issue to *Done*.
-5. **Closes the story** once every sub-issue is merged and every acceptance criterion is met.
+6. **Closes the story** once every sub-issue is merged and every acceptance criterion is met.
 
 ### The sprint board
 
@@ -62,7 +64,8 @@ On an existing board it keeps your columns, items and views. It adds the missing
 
 ### Safety rules
 
-- Asks before anything irreversible: merging, force-pushing, deleting branches or closing issues it did not create.
+- Asks before anything irreversible: merging, force-pushing, deleting branches or closing issues it did not create. The one exception is a leftover branch whose work is already merged: it removes that and tells you.
+- Never merges around a conflict, a missing required approval or requested changes.
 - Never merges on red CI and never skips hooks or checks.
 - Never commits directly on the default branch.
 - Reports failures with the output instead of marking work as done.
@@ -121,6 +124,14 @@ scripts/setup-board.sh <owner>/<repo> [7]
 # Move issues on a board by status name
 scripts/board-status.sh <owner> <project-number> "In review" 42 43
 
+# List branches left over from merged pull requests, then delete them
+scripts/sweep-branches.sh
+scripts/sweep-branches.sh --delete
+
+# Check conflicts and reviews, update the branch if the base moved on,
+# wait for green CI, squash-merge, delete the branch locally and on GitHub
+scripts/merge-and-clean.sh 51 "feat: add the CSV export endpoint"
+
 # Tick a story's acceptance criteria, close it and move it to Done
 # (refuses while sub-issues are still open)
 scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-number>
@@ -134,6 +145,8 @@ scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-numb
 ├── scripts/
 │   ├── setup-board.sh        # create or prepare the sprint board
 │   ├── board-status.sh       # move issues between board columns
+│   ├── sweep-branches.sh     # find and remove branches of merged PRs
+│   ├── merge-and-clean.sh    # merge on green CI, remove the branch everywhere
 │   └── close-story.sh        # close a finished user story
 └── references/
     └── templates.md          # story, sub-issue and PR templates, commit prefixes, branch names
