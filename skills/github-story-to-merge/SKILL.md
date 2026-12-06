@@ -17,9 +17,11 @@ Before creating anything, read what already exists and follow it over the defaul
 - `git log --oneline -20`: commit prefix style.
 - `.github/` (PR template, workflows), `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`.
 - `gh project list --owner <owner>`: is there a board already? If not, or if it has no *Sprint Board 🚀* view, run `scripts/setup-board.sh <owner>/<repo> [<project-number>]`. It creates or prepares the board: status columns, the `User Story` and `Issue` labels, a *Sprint Board 🚀* view that shows only user stories, and a *My items 👨🏻‍💻* table. Running it again changes nothing that is already set up.
+- `.github/CODEOWNERS` (or `CODEOWNERS`, `docs/CODEOWNERS`): if it exists, GitHub requests those reviewers on every pull request by itself.
+- `.github/workflows/`: if no workflow checks pull request titles and issue links, offer to add the guardrail in [assets/pr-guardrail.yml](assets/pr-guardrail.yml) as `.github/workflows/pr-guardrail.yml`. Adjust its `PREFIXES` to the repository's commit style. Deliver it like any other change: its own `Issue`, branch and `ci:` pull request. Tell the user they can make it a required check under branch protection.
 - **Leftover branches:** run `scripts/sweep-branches.sh` inside the clone. It lists local and remote branches whose tip is exactly the last commit of a merged pull request, so deleting them loses nothing; remove them with `scripts/sweep-branches.sh --delete` and tell the user which. Branches it reports as kept have newer commits: leave them and mention them.
 
-Ask the user only what you cannot find: which board to use, and whether to assign issues to them.
+Ask the user only what you cannot find: which board to use, whether to assign issues and pull requests to them, and, when there is no CODEOWNERS file, who should review the pull requests (nobody is a valid answer).
 
 ## 1. Plan: one user story, small sub-issues
 
@@ -50,7 +52,7 @@ For one sub-issue at a time, in order:
 4. **Update the docs in the same branch** when the change makes them wrong or incomplete: the README (and any docs folder) if it alters setup, commands, configuration, environment variables, public API, CLI flags or user-visible behaviour. Use a separate `docs:` commit. Skip it for internal changes that no document describes; do not pad the README.
 5. **Verify locally** with the project's real commands (lint, type check, tests, build). Do not open a pull request on red.
 6. **Commit** with a prefix: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`. Subject in the imperative, under 72 characters, saying what changes for the user or the code.
-7. **Pull request:** `gh pr create --title "<prefix>: <subject>" --body "Closes #<n>"` plus a short summary, how it was verified, and whether docs changed. Move the issue to *In review*.
+7. **Pull request:** `gh pr create --title "<prefix>: <subject>" --body "Closes #<n>"` plus a short summary, how it was verified, and whether docs changed. Add `--assignee @me` if the user wants to be assigned, and `--reviewer <login>,...` for the reviewers they named (CODEOWNERS are requested automatically; you cannot request the PR's own author). Move the issue to *In review*.
 8. **Wait for CI:** `gh pr checks --watch`. If a check fails, read the log (`gh run view --log-failed`), fix on the same branch, push, wait again. Never merge on red, never skip hooks or checks.
 9. **Merge and clean up** if the user allowed you to merge; otherwise stop here and hand over the PR link. Run `scripts/merge-and-clean.sh <pr> "<prefix>: <subject>"`. It:
    - stops on merge conflicts, on a missing required approval and on requested changes; report which and wait (a requested review is a person's call, not something to work around);
@@ -74,8 +76,9 @@ When every sub-issue is merged, check the story's remaining criteria against the
 - **Report faithfully.** If CI is red or a criterion is unmet, say so with the output; do not mark it done.
 - **No secrets in issues, commits or PR text.** No tokens, `.env` contents or customer data.
 
-## Scripts
+## Scripts and assets
 
+- `assets/pr-guardrail.yml`: a GitHub Actions workflow that fails pull requests without a commit prefix in the title or a `Closes #<n>` in the body.
 - `scripts/setup-board.sh <owner>/<repo> [<project-number>]`: creates a board (or prepares an existing one) as a sprint board of user stories. Keeps existing columns, items and views.
 - `scripts/board-status.sh <owner> <project-number> "<Status>" <issue-number>...`: moves issues on a GitHub project board by status name. It looks up the board, the `Status` field and the option ids itself.
 - `scripts/sweep-branches.sh [--delete]`: lists (or deletes) local and remote branches left over from merged pull requests. Run it inside the clone.

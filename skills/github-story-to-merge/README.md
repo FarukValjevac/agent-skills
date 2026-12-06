@@ -17,22 +17,23 @@ Coding agents write code quickly but often work untidily: everything on one bran
 
 ## What it does
 
-1. **Learns the repository's conventions first:** labels, issue titles, commit style, PR templates and the existing project board. Those win over the defaults.
+1. **Learns the repository's conventions first:** labels, issue titles, commit style, PR templates, CODEOWNERS and the existing project board. Those win over the defaults.
 2. **Tidies up:** removes branches left over from pull requests that are already merged, locally and on GitHub. Only branches whose last commit is exactly what was merged are removed; anything with newer commits is kept and reported.
 3. **Sets up the board** if it is missing or incomplete, as a sprint board of user stories (see [The sprint board](#the-sprint-board)).
-4. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
-5. **Works each sub-issue in a loop:**
+4. **Offers a PR guardrail** if the repository has none: a GitHub Actions check that fails pull requests without a commit prefix in the title or a `Closes #42` in the body (see [The PR guardrail](#the-pr-guardrail)).
+5. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
+6. **Works each sub-issue in a loop:**
    - moves it to *In progress*,
    - creates a branch from an up-to-date default branch (`42-us-07-02-short-slug`),
    - makes the change, updates the README or docs when the change makes them outdated, and runs the project's own checks locally,
    - commits with a prefix (`feat:`, `fix:`, `docs:` …),
-   - opens a pull request with `Closes #42`,
+   - opens a pull request with `Closes #42`, assigned to you if you want, with reviewers requested (CODEOWNERS, or the people you name),
    - waits for CI and fixes failures on the same branch,
    - before merging, stops on conflicts, a missing required approval or requested changes, and brings the branch up to date with the base so CI runs on what will actually land,
    - squash-merges with a prefixed title, if you allowed merging,
    - deletes the branch locally and on GitHub,
    - ticks the acceptance criteria the merged work meets, on the sub-issue and on the story, and moves the issue to *Done*.
-6. **Closes the story** once every sub-issue is merged and every acceptance criterion is ticked. A criterion that is not met keeps the story open.
+7. **Closes the story** once every sub-issue is merged and every acceptance criterion is ticked. A criterion that is not met keeps the story open.
 
 ### The sprint board
 
@@ -62,6 +63,15 @@ scripts/setup-board.sh <owner>/<repo> 7      # prepare existing board #7
 ```
 
 On an existing board it keeps your columns, items and views. It adds the missing columns, labels and views, and running it again changes nothing.
+
+### The PR guardrail
+
+[`assets/pr-guardrail.yml`](assets/pr-guardrail.yml) is a GitHub Actions workflow for your repository. It fails a pull request when:
+
+- the title does not start with a commit prefix (`feat:`, `fix:`, `docs:` …, optionally with a scope such as `fix(api):`), or
+- the body does not link the issue it closes (`Closes #42`, `Fixes owner/repo#42` …).
+
+Pull requests opened by bots such as Dependabot are skipped. It holds people to the same rules as the agent. On first use the agent offers to add it through its own issue and `ci:` pull request; you can also copy it to `.github/workflows/pr-guardrail.yml` yourself and change `PREFIXES` to your repository's style. To block merging on it, make *PR guardrail* a required check under branch protection.
 
 ### Safety rules
 
@@ -110,7 +120,7 @@ In Claude Code you can call it explicitly with `/github-story-to-merge`; otherwi
 
 What happens after the prompt:
 
-1. It reads the repository's conventions and asks only what it cannot find (which board, whether to assign you).
+1. It reads the repository's conventions and asks only what it cannot find (which board, whether to assign you, who reviews when there is no CODEOWNERS file).
 2. It creates the story and sub-issues. If there are more than three sub-issues, it shows you the plan before it starts.
 3. It works the sub-issues one by one and stops where you told it to: after planning, at the pull requests, or after merging.
 
@@ -147,6 +157,8 @@ scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-numb
 ```
 .
 ├── SKILL.md                  # instructions the agent follows
+├── assets/
+│   └── pr-guardrail.yml      # GitHub Actions check for PR titles and issue links
 ├── scripts/
 │   ├── setup-board.sh        # create or prepare the sprint board
 │   ├── board-status.sh       # move issues between board columns
