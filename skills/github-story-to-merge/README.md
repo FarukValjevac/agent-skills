@@ -30,8 +30,9 @@ Coding agents write code quickly but often work untidily: everything on one bran
    - waits for CI and fixes failures on the same branch,
    - before merging, stops on conflicts, a missing required approval or requested changes, and brings the branch up to date with the base so CI runs on what will actually land,
    - squash-merges with a prefixed title, if you allowed merging,
-   - deletes the branch locally and on GitHub, and moves the issue to *Done*.
-6. **Closes the story** once every sub-issue is merged and every acceptance criterion is met.
+   - deletes the branch locally and on GitHub,
+   - ticks the acceptance criteria the merged work meets, on the sub-issue and on the story, and moves the issue to *Done*.
+6. **Closes the story** once every sub-issue is merged and every acceptance criterion is ticked. A criterion that is not met keeps the story open.
 
 ### The sprint board
 
@@ -51,7 +52,7 @@ A story moves through the columns like this:
 | *Ready* | The story and its sub-issues are planned |
 | *In progress* | The first sub-issue is being worked on |
 | *In review* | The last sub-issue's pull request is waiting for review or CI |
-| *Done* | Every sub-issue is merged and the acceptance criteria are met (`close-story.sh`) |
+| *Done* | Every sub-issue is merged and every acceptance criterion is ticked (`close-story.sh`) |
 
 Set it up yourself, or let the agent do it on first use:
 
@@ -132,8 +133,12 @@ scripts/sweep-branches.sh --delete
 # wait for green CI, squash-merge, delete the branch locally and on GitHub
 scripts/merge-and-clean.sh 51 "feat: add the CSV export endpoint"
 
-# Tick a story's acceptance criteria, close it and move it to Done
-# (refuses while sub-issues are still open)
+# List an issue's checkboxes, then tick the ones that are met
+scripts/tick-criteria.sh <owner>/<repo> 42
+scripts/tick-criteria.sh <owner>/<repo> 42 1 3      # or: all
+
+# Close a story and move it to Done
+# (refuses while sub-issues are open or criteria are unticked)
 scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-number>
 ```
 
@@ -147,6 +152,7 @@ scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-numb
 │   ├── board-status.sh       # move issues between board columns
 │   ├── sweep-branches.sh     # find and remove branches of merged PRs
 │   ├── merge-and-clean.sh    # merge on green CI, remove the branch everywhere
+│   ├── tick-criteria.sh      # list or tick acceptance criteria on an issue
 │   └── close-story.sh        # close a finished user story
 └── references/
     └── templates.md          # story, sub-issue and PR templates, commit prefixes, branch names

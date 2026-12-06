@@ -51,18 +51,19 @@ For one sub-issue at a time, in order:
 5. **Commit** with a prefix: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`. Subject in the imperative, under 72 characters, saying what changes for the user or the code.
 6. **Pull request:** `gh pr create --title "<prefix>: <subject>" --body "Closes #<n>"` plus a short summary and how it was verified. Move the issue to *In review*.
 7. **Wait for CI:** `gh pr checks --watch`. If a check fails, read the log (`gh run view --log-failed`), fix on the same branch, push, wait again. Never merge on red, never skip hooks or checks.
-8. **Merge and clean up** if the user allowed you to merge; otherwise stop here and hand over the PR link. Run `scripts/merge-and-clean.sh <pr> "<prefix>: <subject>"`, then move the issue to *Done*. It:
+8. **Merge and clean up** if the user allowed you to merge; otherwise stop here and hand over the PR link. Run `scripts/merge-and-clean.sh <pr> "<prefix>: <subject>"`. It:
    - stops on merge conflicts, on a missing required approval and on requested changes; report which and wait (a requested review is a person's call, not something to work around);
    - merges the base branch into the PR branch if the base has moved on, and waits for CI to run again on the updated branch;
    - refuses on red CI, squash-merges with the subject plus `(#<pr>)`, switches to the default branch, pulls, and deletes the branch locally and on GitHub.
 
    If CI fails after the update, `git switch <branch> && git pull` before fixing, because the update commit exists only on GitHub. If the user did not allow merging, still remove the branch once they merge the PR themselves (`scripts/sweep-branches.sh --delete` does it).
+9. **Tick and close out:** run `scripts/tick-criteria.sh <owner>/<repo> <n>` to list the sub-issue's criteria, then tick each one the merged work meets (`… <n> 1 2 3`, or `all`). Then do the same on the story for the criteria this sub-issue completed. A story criterion that needs work from later sub-issues stays unticked. Move the sub-issue to *Done*.
 
 `git status` must be clean and only the default branch must remain locally before the next sub-issue starts.
 
 ## 3. Close the story
 
-When every sub-issue is merged, run `scripts/close-story.sh <story-number>`: it ticks the story's acceptance criteria, closes it as completed and moves it to *Done*. Check each criterion is really met before you run it; if one is not, leave the story open and say which.
+When every sub-issue is merged, check the story's remaining criteria against the merged code and tick the ones that are met. Then run `scripts/close-story.sh <owner>/<repo> <owner> <project-number> <story-number>`: it refuses while a sub-issue is open or a criterion is unticked, otherwise it closes the story as completed and moves it to *Done*. If a criterion is not met, leave the story open and tell the user which one and why.
 
 ## Rules
 
@@ -78,6 +79,7 @@ When every sub-issue is merged, run `scripts/close-story.sh <story-number>`: it 
 - `scripts/board-status.sh <owner> <project-number> "<Status>" <issue-number>...`: moves issues on a GitHub project board by status name. It looks up the board, the `Status` field and the option ids itself.
 - `scripts/sweep-branches.sh [--delete]`: lists (or deletes) local and remote branches left over from merged pull requests. Run it inside the clone.
 - `scripts/merge-and-clean.sh <pr-number> "<prefix>: <subject>"`: checks conflicts and reviews, updates the branch if the base moved on, waits for green CI, squash-merges, and removes the branch locally and on GitHub. Run it inside the clone.
-- `scripts/close-story.sh <owner>/<repo> <owner> <project-number> <story-number>`: ticks the story's checkboxes, closes it, moves it to Done.
+- `scripts/tick-criteria.sh <owner>/<repo> <issue-number> [all | <n>...]`: without numbers it lists the issue's checkboxes, numbered; with numbers it ticks those and prints what is still open.
+- `scripts/close-story.sh <owner>/<repo> <owner> <project-number> <story-number>`: closes the story and moves it to Done, but only when no sub-issue is open and every criterion is ticked.
 
 If the board has no `Status` field, or uses other column names, use the names it has (the script prints the available ones).
