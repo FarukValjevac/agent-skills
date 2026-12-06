@@ -19,9 +19,9 @@ Coding agents write code quickly but often work untidily: everything on one bran
 
 1. **Learns the repository's conventions first:** labels, issue titles, commit style, PR templates, CODEOWNERS and the existing project board. Those win over the defaults.
 2. **Tidies up:** removes branches left over from pull requests that are already merged, locally and on GitHub. Only branches whose last commit is exactly what was merged are removed; anything with newer commits is kept and reported.
-3. **Sets up the board** if it is missing or incomplete, as a sprint board of user stories (see [The sprint board](#the-sprint-board)).
+3. **Sets up the board** if it is missing or incomplete, as a sprint board of user stories with two-week sprints (see [The sprint board](#the-sprint-board)).
 4. **Offers a PR guardrail** if the repository has none: a GitHub Actions check that fails pull requests without a commit prefix in the title or a `Closes #42` in the body (see [The PR guardrail](#the-pr-guardrail)).
-5. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues and added to the project board.
+5. **Plans** the feature as a user story with acceptance criteria and splits it into sub-issues that each fit one pull request. The sub-issues are linked as real GitHub sub-issues, added to the project board and put into the current sprint.
 6. **Works each sub-issue in a loop:**
    - moves it to *In progress*,
    - creates a branch from an up-to-date default branch (`42-us-07-02-short-slug`),
@@ -37,12 +37,14 @@ Coding agents write code quickly but often work untidily: everything on one bran
 
 ### The sprint board
 
-The board shows outcomes, not tasks. `scripts/setup-board.sh` gives it two views:
+The board shows outcomes, not tasks. `scripts/setup-board.sh` gives it a *Sprint* field and two views:
 
 | View | Layout | Shows |
 |---|---|---|
-| *Sprint Board 🚀* | Board with the columns *Backlog, Ready, In progress, In review, Done* | Only issues labelled `User Story`. Each card shows assignees, labels, linked pull requests and sub-issue progress (for example 2/5) |
-| *My items 👨🏻‍💻* | Table | The user stories assigned to you |
+| *Sprint Board 🚀* | Board with the columns *Backlog, Ready, In progress, In review, Done* | Only issues labelled `User Story`. Each card shows assignees, labels, sprint, linked pull requests and sub-issue progress (for example 2/5) |
+| *My items 👨🏻‍💻* | Table | The user stories assigned to you, with their sprint |
+
+The *Sprint* field is an iteration field with six two-week sprints starting on the Monday of the week you set it up. Add more in the field's settings on the board when they run out. If the board already has an iteration field, under any name, that one is used instead. The agent puts each new story and its sub-issues into the current sprint, and moves a story that is still open when its sprint ends into the next one.
 
 Sub-issues are on the board too, with their own status, but the views filter them out. You follow a story's work through its progress bar on the card, and open the story to see each sub-issue.
 
@@ -62,7 +64,7 @@ scripts/setup-board.sh <owner>/<repo>        # create "@<owner>'s <repo>" and li
 scripts/setup-board.sh <owner>/<repo> 7      # prepare existing board #7
 ```
 
-On an existing board it keeps your columns, items and views. It adds the missing columns, labels and views, and running it again changes nothing.
+On an existing board it keeps your columns, items and views. It adds the missing columns, labels, sprint field and views, and running it again changes nothing.
 
 ### The PR guardrail
 
@@ -135,6 +137,9 @@ scripts/setup-board.sh <owner>/<repo> [7]
 # Move issues on a board by status name
 scripts/board-status.sh <owner> <project-number> "In review" 42 43
 
+# Put issues into the current (or next) sprint
+scripts/set-sprint.sh <owner> <project-number> current 41 42 43
+
 # List branches left over from merged pull requests, then delete them
 scripts/sweep-branches.sh
 scripts/sweep-branches.sh --delete
@@ -162,6 +167,7 @@ scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-numb
 ├── scripts/
 │   ├── setup-board.sh        # create or prepare the sprint board
 │   ├── board-status.sh       # move issues between board columns
+│   ├── set-sprint.sh         # put issues into the current or next sprint
 │   ├── sweep-branches.sh     # find and remove branches of merged PRs
 │   ├── merge-and-clean.sh    # merge on green CI, remove the branch everywhere
 │   ├── tick-criteria.sh      # list or tick acceptance criteria on an issue

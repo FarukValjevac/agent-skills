@@ -16,7 +16,7 @@ Before creating anything, read what already exists and follow it over the defaul
 - `gh label list`, `gh issue list --state all --limit 20`: existing labels, title style, story numbering.
 - `git log --oneline -20`: commit prefix style.
 - `.github/` (PR template, workflows), `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`.
-- `gh project list --owner <owner>`: is there a board already? If not, or if it has no *Sprint Board 🚀* view, run `scripts/setup-board.sh <owner>/<repo> [<project-number>]`. It creates or prepares the board: status columns, the `User Story` and `Issue` labels, a *Sprint Board 🚀* view that shows only user stories, and a *My items 👨🏻‍💻* table. Running it again changes nothing that is already set up.
+- `gh project list --owner <owner>`: is there a board already? If not, or if it has no *Sprint Board 🚀* view or no sprint field, run `scripts/setup-board.sh <owner>/<repo> [<project-number>]`. It creates or prepares the board: status columns, the `User Story` and `Issue` labels, a *Sprint* iteration field (six two-week sprints from this week's Monday; an existing iteration field is used instead), a *Sprint Board 🚀* view that shows only user stories, and a *My items 👨🏻‍💻* table. Running it again changes nothing that is already set up.
 - `.github/CODEOWNERS` (or `CODEOWNERS`, `docs/CODEOWNERS`): if it exists, GitHub requests those reviewers on every pull request by itself.
 - `.github/workflows/`: if no workflow checks pull request titles and issue links, offer to add the guardrail in [assets/pr-guardrail.yml](assets/pr-guardrail.yml) as `.github/workflows/pr-guardrail.yml`. Adjust its `PREFIXES` to the repository's commit style. Deliver it like any other change: its own `Issue`, branch and `ci:` pull request. Tell the user they can make it a required check under branch protection.
 - **Leftover branches:** run `scripts/sweep-branches.sh` inside the clone. It lists local and remote branches whose tip is exactly the last commit of a merged pull request, so deleting them loses nothing; remove them with `scripts/sweep-branches.sh --delete` and tell the user which. Branches it reports as kept have newer commits: leave them and mention them.
@@ -38,6 +38,8 @@ Split it into **sub-issues** that each fit one pull request (roughly under 300 c
 - Add every issue to the board: `gh project item-add <project-number> --owner <owner> --url <issue url>`.
 
 The sprint board shows only user stories, so keep the story's status current as well as the sub-issues': *Ready* once planned, *In progress* when its first sub-issue starts, *In review* while its last pull request waits, *Done* through `scripts/close-story.sh`.
+
+Put the story and its sub-issues into a sprint: `scripts/set-sprint.sh <owner> <project-number> current <story> <sub-issues>...`, or `next` if the user plans ahead. A story still open when its sprint ends moves to the current sprint, with its open sub-issues, the next time you work on it. If the script says there is no current sprint, tell the user to add sprints in the field's settings on the board.
 
 Show the user the plan (story plus sub-issue titles) before starting work if the feature is larger than three sub-issues.
 
@@ -81,6 +83,7 @@ When every sub-issue is merged, check the story's remaining criteria against the
 - `assets/pr-guardrail.yml`: a GitHub Actions workflow that fails pull requests without a commit prefix in the title or a `Closes #<n>` in the body.
 - `scripts/setup-board.sh <owner>/<repo> [<project-number>]`: creates a board (or prepares an existing one) as a sprint board of user stories. Keeps existing columns, items and views.
 - `scripts/board-status.sh <owner> <project-number> "<Status>" <issue-number>...`: moves issues on a GitHub project board by status name. It looks up the board, the `Status` field and the option ids itself.
+- `scripts/set-sprint.sh <owner> <project-number> <current|next> <issue-number>...`: puts issues into the current or next sprint of the board's iteration field.
 - `scripts/sweep-branches.sh [--delete]`: lists (or deletes) local and remote branches left over from merged pull requests. Run it inside the clone.
 - `scripts/merge-and-clean.sh <pr-number> "<prefix>: <subject>"`: checks conflicts and reviews, updates the branch if the base moved on, waits for green CI, squash-merges, and removes the branch locally and on GitHub. Run it inside the clone.
 - `scripts/tick-criteria.sh <owner>/<repo> <issue-number> [all | <n>...]`: without numbers it lists the issue's checkboxes, numbered; with numbers it ticks those and prints what is still open.
