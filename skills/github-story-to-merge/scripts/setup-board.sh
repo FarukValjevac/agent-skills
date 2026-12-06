@@ -26,6 +26,22 @@ fi
 gh project link "$NUM" --owner "$OWNER" --repo "$REPO" >/dev/null 2>&1 || true
 PROJECT_ID=$(gh project view "$NUM" --owner "$OWNER" --format json -q .id)
 
+# Sprints: an iteration field. An existing one, whatever its name, is kept and used.
+SPRINT=$(gql 'query($id: ID!) { node(id: $id) { ... on ProjectV2 { fields(first: 50) {
+  nodes { ... on ProjectV2IterationField { name } } } } } }' "{\"id\": \"$PROJECT_ID\"}" \
+  | jq -r '[.data.node.fields.nodes[] | select(.name) | .name] | (map(select(. == "Sprint"))[0] // .[0]) // empty')
+if [ -z "$SPRINT" ]; then
+  # Six two-week sprints starting on this week's Monday; add more later in the field's settings.
+  CONFIG=$(jq -n 'now | floor | . - ((gmtime[6] + 6) % 7) * 86400 | . as $mon
+    | {startDate: ($mon | strftime("%Y-%m-%d")), duration: 14,
+       iterations: [range(6) as $i | {title: "Sprint \($i + 1)", startDate: ($mon + $i * 14 * 86400 | strftime("%Y-%m-%d")), duration: 14}]}')
+  gql 'mutation($p: ID!, $c: ProjectV2IterationFieldConfigurationInput) {
+    createProjectV2Field(input: {projectId: $p, dataType: ITERATION, name: "Sprint", iterationConfiguration: $c}) { clientMutationId } }' \
+    "$(jq -n --arg p "$PROJECT_ID" --argjson c "$CONFIG" '{p: $p, c: $c}')" >/dev/null
+  SPRINT=Sprint
+  echo "field \"Sprint\" ready: six two-week sprints from $(echo "$CONFIG" | jq -r .startDate)"
+fi
+
 STATE=$(gql 'query($id: ID!) { node(id: $id) { ... on ProjectV2 { url
   status: field(name: "Status") { ... on ProjectV2SingleSelectField { id options { id name color description } } }
   fields(first: 50) { nodes { ... on ProjectV2FieldCommon { id name } } }
@@ -61,8 +77,8 @@ view() { # view <name> <layout> <filter> <fields-json> [<view to reuse>]
   echo "view \"$1\" ready"
 }
 view "Sprint Board 🚀" BOARD_LAYOUT 'label:"User Story"' \
-  '["Title", "Assignees", "Status", "Labels", "Linked pull requests", "Sub-issues progress"]' "View 1"
+  "$(jq -cn --arg s "$SPRINT" '["Title", "Assignees", "Status", "Labels", $s, "Linked pull requests", "Sub-issues progress"]')" "View 1"
 view "My items 👨🏻‍💻" TABLE_LAYOUT 'assignee:@me label:"User Story"' \
-  '["Title", "Labels", "Linked pull requests", "Sub-issues progress"]'
+  "$(jq -cn --arg s "$SPRINT" '["Title", "Labels", $s, "Linked pull requests", "Sub-issues progress"]')"
 
 echo "board #$NUM: $(echo "$STATE" | jq -r .url)"
