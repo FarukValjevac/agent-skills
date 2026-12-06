@@ -47,17 +47,18 @@ For one sub-issue at a time, in order:
 2. **Branch** from an up-to-date default branch:
    `git switch main && git pull --ff-only && git switch -c <n>-<short-slug>` (for example `42-us-07-02-add-export-button`).
 3. **Change** only what this sub-issue needs. Unrelated fixes you notice become new issues, not extra commits.
-4. **Verify locally** with the project's real commands (lint, type check, tests, build). Do not open a pull request on red.
-5. **Commit** with a prefix: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`. Subject in the imperative, under 72 characters, saying what changes for the user or the code.
-6. **Pull request:** `gh pr create --title "<prefix>: <subject>" --body "Closes #<n>"` plus a short summary and how it was verified. Move the issue to *In review*.
-7. **Wait for CI:** `gh pr checks --watch`. If a check fails, read the log (`gh run view --log-failed`), fix on the same branch, push, wait again. Never merge on red, never skip hooks or checks.
-8. **Merge and clean up** if the user allowed you to merge; otherwise stop here and hand over the PR link. Run `scripts/merge-and-clean.sh <pr> "<prefix>: <subject>"`. It:
+4. **Update the docs in the same branch** when the change makes them wrong or incomplete: the README (and any docs folder) if it alters setup, commands, configuration, environment variables, public API, CLI flags or user-visible behaviour. Use a separate `docs:` commit. Skip it for internal changes that no document describes; do not pad the README.
+5. **Verify locally** with the project's real commands (lint, type check, tests, build). Do not open a pull request on red.
+6. **Commit** with a prefix: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`. Subject in the imperative, under 72 characters, saying what changes for the user or the code.
+7. **Pull request:** `gh pr create --title "<prefix>: <subject>" --body "Closes #<n>"` plus a short summary, how it was verified, and whether docs changed. Move the issue to *In review*.
+8. **Wait for CI:** `gh pr checks --watch`. If a check fails, read the log (`gh run view --log-failed`), fix on the same branch, push, wait again. Never merge on red, never skip hooks or checks.
+9. **Merge and clean up** if the user allowed you to merge; otherwise stop here and hand over the PR link. Run `scripts/merge-and-clean.sh <pr> "<prefix>: <subject>"`. It:
    - stops on merge conflicts, on a missing required approval and on requested changes; report which and wait (a requested review is a person's call, not something to work around);
    - merges the base branch into the PR branch if the base has moved on, and waits for CI to run again on the updated branch;
    - refuses on red CI, squash-merges with the subject plus `(#<pr>)`, switches to the default branch, pulls, and deletes the branch locally and on GitHub.
 
    If CI fails after the update, `git switch <branch> && git pull` before fixing, because the update commit exists only on GitHub. If the user did not allow merging, still remove the branch once they merge the PR themselves (`scripts/sweep-branches.sh --delete` does it).
-9. **Tick and close out:** run `scripts/tick-criteria.sh <owner>/<repo> <n>` to list the sub-issue's criteria, then tick each one the merged work meets (`… <n> 1 2 3`, or `all`). Then do the same on the story for the criteria this sub-issue completed. A story criterion that needs work from later sub-issues stays unticked. Move the sub-issue to *Done*.
+10. **Tick and close out:** run `scripts/tick-criteria.sh <owner>/<repo> <n>` to list the sub-issue's criteria, then tick each one the merged work meets (`… <n> 1 2 3`, or `all`). Then do the same on the story for the criteria this sub-issue completed. A story criterion that needs work from later sub-issues stays unticked. Move the sub-issue to *Done*.
 
 `git status` must be clean and only the default branch must remain locally before the next sub-issue starts.
 

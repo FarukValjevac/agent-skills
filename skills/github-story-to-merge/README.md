@@ -24,7 +24,7 @@ Coding agents write code quickly but often work untidily: everything on one bran
 5. **Works each sub-issue in a loop:**
    - moves it to *In progress*,
    - creates a branch from an up-to-date default branch (`42-us-07-02-short-slug`),
-   - makes the change and runs the project's own checks locally,
+   - makes the change, updates the README or docs when the change makes them outdated, and runs the project's own checks locally,
    - commits with a prefix (`feat:`, `fix:`, `docs:` …),
    - opens a pull request with `Closes #42`,
    - waits for CI and fixes failures on the same branch,

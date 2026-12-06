@@ -47,6 +47,8 @@ Closes #42
 Streams filtered invoices as CSV from `GET /invoices/export`.
 
 **Verified:** `npm test` (new tests in `invoices.export.test.ts`), manual export of 10,000 seeded rows in 1.8 s.
+
+**Docs:** README "Exporting invoices" section added.
 ```
 
 ## Commit prefixes
