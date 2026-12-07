@@ -1,3 +1,5 @@
+<img src="../../assets/logos/agents-md-from-codebase.png" width="96" align="right" alt="">
+
 # agents-md-from-codebase
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
