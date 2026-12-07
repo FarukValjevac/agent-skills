@@ -22,7 +22,7 @@ Each skill starts from one prompt in your own words, inside the repository you w
 | Skill | Example prompt | What you get |
 |---|---|---|
 | agents-md-from-codebase | "Write an AGENTS.md for this project." | A tested `AGENTS.md`, uncommitted, for you to review |
-| github-story-to-merge | "Plan this as a user story on board #7 and stop at the pull requests: customers can export invoices as CSV." | A user story with sub-issues on the board, then one branch and pull request per sub-issue, up to where you said to stop |
+| github-story-to-merge | "Plan this as a user story on our project board and stop at the pull requests: customers can export invoices as CSV." | A user story with sub-issues on the board, then one branch and pull request per sub-issue, up to where you said to stop |
 | harness-engineering | "Audit the harness for this repo and build what's missing." | An audit of your agent setup, then check hooks, a reviewer subagent and the other missing parts, uncommitted, for you to review |
 
 In Claude Code you can also call them directly: `/agents-md-from-codebase`, `/github-story-to-merge`, `/harness-engineering`.

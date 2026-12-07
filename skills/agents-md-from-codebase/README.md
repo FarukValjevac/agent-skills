@@ -47,7 +47,7 @@ The entry point is one prompt in your own words, for example:
 
 The agent then reads the README, the build files, the CI workflows, the linter configs and the git history, runs the commands it is about to document (asking first if they are slow or need services), and writes the file. It does not commit.
 
-**Example.** On a Java 25 / Spring Boot project, the skill turned an existing 49-line `AGENTS.md`, which still described a build that "would exist later", into a 106-line file with the real Maven commands, how to run a single unit and integration test, the CI jobs, and traps such as `-Werror` and integration tests that fail instead of skipping when Docker is not running. It kept the author's own rules and flagged a planning document that agents were told to read first but that was out of date.
+**What a refresh typically changes.** Placeholder or outdated commands become the real install, build, lint, type-check and test commands, each one run first. Missing pieces are added: how to run a single test, a one-line-per-folder map, the definition of done, and traps such as warnings treated as errors or tests that need a running service. The author's own rules stay in their wording, and anything the code cannot confirm, such as a pointer to a document that no longer matches the code, is marked `TODO(confirm):` instead of guessed.
 
 ## Contents
 
