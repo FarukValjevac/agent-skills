@@ -95,6 +95,8 @@ In Claude Code, from the [agent-skills](../../README.md) marketplace:
 
 Or copy this folder into `~/.claude/skills/github-story-to-merge` (all projects) or `.claude/skills/github-story-to-merge` (one project). See the [main README](../../README.md#installation) for other agents.
 
+It is also listed for free on Agensi: [GitHub Story to Merge: From Feature Idea to Merged PRs](https://www.agensi.io/skills/github-story-to-merge-from-feature-idea-to-merged-prs). Install it there with one click, or manually as above.
+
 ## Requirements
 
 - [GitHub CLI](https://cli.github.com) (`gh`), logged in with the `repo` and `project` scopes:
