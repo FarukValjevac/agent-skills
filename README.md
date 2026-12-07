@@ -5,6 +5,16 @@
 
 Skills for coding agents such as Claude Code, Cursor, Codex and GitHub Copilot. Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) format: instructions the agent loads when a request fits, plus scripts and references it reads only when needed.
 
+## Install for free on Agensi
+
+All three skills are on [Agensi](https://www.agensi.io/creators/davidoff), free:
+
+- [AGENTS.md Generator: Accurate Instructions for AI Agents](https://www.agensi.io/skills/agents-md-generator-accurate-instructions-for-ai-agents) (agents-md-from-codebase)
+- [GitHub Story to Merge: From Feature Idea to Merged PRs](https://www.agensi.io/skills/github-story-to-merge-from-feature-idea-to-merged-prs) (github-story-to-merge)
+- [Coding Agent Guardrails: Checks, Reviewer, Evals](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals) (harness-engineering)
+
+You can install them there, or manually from the skills listed below (see [Installation](#installation)).
+
 ## Skills
 
 | Skill | What it does | Write-up |
@@ -54,7 +64,7 @@ Start a new session; skills load automatically when a request fits.
 
 ### Agensi (free)
 
-[harness-engineering](skills/harness-engineering/) is also listed on Agensi as [Coding Agent Guardrails: Checks, Reviewer, Evals](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals). It is free there too: install it with one click or through Agensi's MCP connection, with nothing to pay. The other two skills are in review there and will be added here once they are live.
+Install any of the three from its Agensi page, linked in [Install for free on Agensi](#install-for-free-on-agensi), with one click or through Agensi's MCP connection, with nothing to pay.
 
 ### Other agents
 
