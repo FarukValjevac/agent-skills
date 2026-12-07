@@ -11,8 +11,9 @@ Skills for coding agents such as Claude Code, Cursor, Codex and GitHub Copilot. 
 |---|---|---|
 | [agents-md-from-codebase](skills/agents-md-from-codebase/) | Reads your repository and writes a short, accurate `AGENTS.md`: tested commands, a folder map, conventions, known pitfalls and a definition of done. Refreshes an existing one instead of starting over. | [problem, decisions, results](https://www.faruk-valjevac.at/work/agents-md-from-codebase/) |
 | [github-story-to-merge](skills/github-story-to-merge/) | Describe a feature in plain words and it takes it from user story to merged code on GitHub: sub-issues in sprints on a project board, one branch per issue, prefixed commits, a pull request that closes the issue, green CI, squash merge, ticked acceptance criteria and no leftover branches. | [problem, decisions, results](https://www.faruk-valjevac.at/work/github-story-to-merge/) |
+| [harness-engineering](skills/harness-engineering/) | Audits the harness around your coding agent and builds what's missing: hooks that run your checks after every edit and block "done" while lint, types or tests fail, a reviewer subagent that checks the diff against the acceptance criteria, task specs, a failure log that turns repeated mistakes into rules, and an eval to measure what each part adds. | Background: [Harness-Lab](https://github.com/FarukValjevac/Harness-Lab) |
 
-They work well together: the first tells the agent how your project is built and checked, the second how changes get from an idea to `main`.
+They work well together: the first tells the agent how your project is built and checked, the second how changes get from an idea to `main`, and the third makes sure the agent's work is checked and reviewed before it says it is done.
 
 ## How to use
 
@@ -22,8 +23,9 @@ Each skill starts from one prompt in your own words, inside the repository you w
 |---|---|---|
 | agents-md-from-codebase | "Write an AGENTS.md for this project." | A tested `AGENTS.md`, uncommitted, for you to review |
 | github-story-to-merge | "Plan this as a user story on board #7 and stop at the pull requests: customers can export invoices as CSV." | A user story with sub-issues on the board, then one branch and pull request per sub-issue, up to where you said to stop |
+| harness-engineering | "Audit the harness for this repo and build what's missing." | An audit of your agent setup, then check hooks, a reviewer subagent and the other missing parts, uncommitted, for you to review |
 
-In Claude Code you can also call them directly: `/agents-md-from-codebase`, `/github-story-to-merge`.
+In Claude Code you can also call them directly: `/agents-md-from-codebase`, `/github-story-to-merge`, `/harness-engineering`.
 
 ## Installation
 
@@ -35,6 +37,7 @@ Add this repository as a marketplace once, then install the skills you want:
 /plugin marketplace add FarukValjevac/agent-skills
 /plugin install agents-md-from-codebase@agent-skills
 /plugin install github-story-to-merge@agent-skills
+/plugin install harness-engineering@agent-skills
 ```
 
 ### Claude Code (manual)
@@ -59,7 +62,8 @@ The skills are plain Markdown and shell scripts. For agents that support the Age
 .
 ├── skills/
 │   ├── agents-md-from-codebase/   # SKILL.md, README.md, references/
-│   └── github-story-to-merge/     # SKILL.md, README.md, scripts/, references/
+│   ├── github-story-to-merge/     # SKILL.md, README.md, scripts/, references/
+│   └── harness-engineering/       # SKILL.md, README.md, scripts/, assets/, references/
 ├── .claude-plugin/
 │   └── marketplace.json           # makes the repo installable with /plugin
 └── .github/
