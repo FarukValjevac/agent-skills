@@ -12,7 +12,7 @@ Coding agents write code quickly but often work untidily: everything on one bran
 1. Install the skill and log in with `gh` (see [Requirements](#requirements)).
 2. Open your repository in your coding agent.
 3. Type one prompt that **describes the feature and how far to go**, for example:
-   **"Plan this as a user story on board #7 and stop at the pull requests: customers can export invoices as CSV."**
+   **"Plan this as a user story on our project board and stop at the pull requests: customers can export invoices as CSV."**
 4. Review the story and sub-issues it creates, then let it continue: it works one sub-issue at a time and stops where you told it to.
 
 ## What it does
@@ -61,7 +61,7 @@ Set it up yourself, or let the agent do it on first use:
 
 ```sh
 scripts/setup-board.sh <owner>/<repo>        # create "@<owner>'s <repo>" and link it to the repository
-scripts/setup-board.sh <owner>/<repo> 7      # prepare existing board #7
+scripts/setup-board.sh <owner>/<repo> <n>    # prepare an existing board with number <n>
 ```
 
 On an existing board it keeps your columns, items and views. It adds the missing columns, labels, sprint field and views, and running it again changes nothing.
@@ -110,7 +110,7 @@ Or copy this folder into `~/.claude/skills/github-story-to-merge` (all projects)
 The entry point is one prompt: **describe the feature in your own words and say how far the agent may go.** Everything
 else (the user story, acceptance criteria, sub-issues, board, branches and pull requests) is created from that.
 
-> Plan and deliver this as a user story on project board #7: customers can export their invoices as CSV. Stop at the pull requests, don't merge.
+> Plan and deliver this as a user story on our project board: customers can export their invoices as CSV. Stop at the pull requests, don't merge.
 
 > Plan this as a user story, show me the plan and wait for my go.
 
