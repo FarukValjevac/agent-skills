@@ -37,6 +37,8 @@ In Claude Code, from the [agent-skills](../../README.md) marketplace:
 
 Or copy this folder into `~/.claude/skills/agents-md-from-codebase` (all projects) or `.claude/skills/agents-md-from-codebase` (one project). See the [main README](../../README.md#installation) for other agents.
 
+It is also listed for free on Agensi: [AGENTS.md Generator: Accurate Instructions for AI Agents](https://www.agensi.io/skills/agents-md-generator-accurate-instructions-for-ai-agents). Install it there with one click, or manually as above.
+
 ## Usage
 
 The entry point is one prompt in your own words, for example:

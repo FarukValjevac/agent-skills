@@ -34,7 +34,7 @@ In Claude Code, from the [agent-skills](../../README.md) marketplace:
 
 Or copy this folder into `~/.claude/skills/harness-engineering` (all projects) or `.claude/skills/harness-engineering` (one project). See the [main README](../../README.md#installation) for other agents.
 
-It is also listed for free on Agensi: [Coding Agent Guardrails: Checks, Reviewer, Evals](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals).
+It is also listed for free on Agensi: [Coding Agent Guardrails: Checks, Reviewer, Evals](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals). Install it there with one click, or manually as above.
 
 ## Usage
 
