@@ -5,7 +5,7 @@
     "url": "https://faruk-valjevac.at"
   },
   "metadata": {
-    "description": "Skills for coding agents: an accurate AGENTS.md from your codebase, and features shipped from user story to merged pull request.",
+    "description": "Skills for coding agents: an accurate AGENTS.md from your codebase, features shipped from user story to merged pull request, and a harness that checks and reviews the agent's work.",
     "version": "1.0.0"
   },
   "plugins": [
@@ -25,6 +25,15 @@
       "strict": false,
       "skills": [
         "./skills/github-story-to-merge"
+      ]
+    },
+    {
+      "name": "harness-engineering",
+      "description": "Audits the harness around your coding agent and builds what's missing: hooks that block finishing while checks fail, a reviewer subagent, task specs, a failure log and evals.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/harness-engineering"
       ]
     }
   ]
