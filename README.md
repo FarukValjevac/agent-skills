@@ -52,6 +52,10 @@ cp -R agent-skills/skills/agents-md-from-codebase .claude/skills/       # this p
 
 Start a new session; skills load automatically when a request fits.
 
+### Agensi (free)
+
+[harness-engineering](skills/harness-engineering/) is also listed on Agensi as [Coding Agent Guardrails: Checks, Reviewer, Evals](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals). It is free there too: install it with one click or through Agensi's MCP connection, with nothing to pay. The other two skills are in review there and will be added here once they are live.
+
 ### Other agents
 
 The skills are plain Markdown and shell scripts. For agents that support the Agent Skills format, copy the skill folder into their skills directory. For agents that don't, add the contents of the skill's `SKILL.md` to the agent's rules or custom instructions, and keep any scripts in the project.
