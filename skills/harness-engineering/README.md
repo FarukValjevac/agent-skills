@@ -1,4 +1,4 @@
-<img src="../../assets/logos/harness-engineering.png" width="96" align="right" alt="">
+<img src="../../assets/logos/harness-engineering.png" width="80" alt="">
 
 # harness-engineering
 

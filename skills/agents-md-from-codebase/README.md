@@ -1,4 +1,4 @@
-<img src="../../assets/logos/agents-md-from-codebase.png" width="96" align="right" alt="">
+<img src="../../assets/logos/agents-md-from-codebase.png" width="80" alt="">
 
 # agents-md-from-codebase
 

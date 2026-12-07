@@ -1,4 +1,4 @@
-<img src="../../assets/logos/github-story-to-merge.png" width="96" align="right" alt="">
+<img src="../../assets/logos/github-story-to-merge.png" width="80" alt="">
 
 # github-story-to-merge
 
