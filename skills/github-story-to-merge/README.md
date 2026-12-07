@@ -1,3 +1,5 @@
+<img src="../../assets/logos/github-story-to-merge.png" width="96" align="right" alt="">
+
 # github-story-to-merge
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)

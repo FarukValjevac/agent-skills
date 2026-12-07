@@ -1,3 +1,5 @@
+<img src="../../assets/logos/harness-engineering.png" width="96" align="right" alt="">
+
 # harness-engineering
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
