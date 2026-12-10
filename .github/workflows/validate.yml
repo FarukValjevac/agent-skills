@@ -9,7 +9,7 @@ jobs:
   skills:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check skill files and marketplace
         run: python3 .github/scripts/validate_skills.py
       - name: Lint shell scripts
