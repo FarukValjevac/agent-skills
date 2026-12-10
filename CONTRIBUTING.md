@@ -103,6 +103,8 @@ Rules for every skill:
   describe only what works today.
 - Every pull request needs green CI and the maintainer's approval before it can be merged. A push after the
   approval needs a new approval.
+- Dependabot's monthly pull requests are squash merged automatically once CI passes
+  (`.github/workflows/dependabot-auto-merge.yml`).
 - Pull requests are squash merged: your commits become one commit on `main`, titled with the pull request's title,
   so give the pull request a prefixed title.
 
