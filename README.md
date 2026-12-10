@@ -99,11 +99,7 @@ Run the skill check locally with `python3 .github/scripts/validate_skills.py`.
 
 ## Contributing
 
-Issues and pull requests are welcome.
-
-- **A skill did the wrong thing?** Open an issue with the agent you used, your language or build tool, what you asked and what happened.
-- **New skill?** Add a folder under `skills/` with a `SKILL.md` (lowercase, hyphenated name that matches the folder) and a README, list it in `.claude-plugin/marketplace.json`, and make sure the skill check passes.
-- Keep `SKILL.md` short: the agent loads it every time the skill fires. Put details in `references/` and link to them.
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, how a skill is built and how to pick an issue. Issues open to everyone are labelled [`contributions welcome`](https://github.com/FarukValjevac/agent-skills/labels/contributions%20welcome); small ones also carry [`good first issue`](https://github.com/FarukValjevac/agent-skills/labels/good%20first%20issue). Security problems go through private reporting: see [SECURITY.md](SECURITY.md).
 
 ## License
 

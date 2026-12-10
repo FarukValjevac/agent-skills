@@ -74,7 +74,7 @@ None beyond an agent that can read files and run shell commands in your reposito
 
 ## Contributing
 
-See the [main README](../../README.md#contributing).
+Contributions are welcome. One guide covers all skills in this repository: [CONTRIBUTING.md](../../CONTRIBUTING.md) (setup, how a skill is built, picking an issue). Open issues: [`contributions welcome`](https://github.com/FarukValjevac/agent-skills/labels/contributions%20welcome).
 
 ## License
 
