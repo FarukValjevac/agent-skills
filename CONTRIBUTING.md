@@ -22,6 +22,16 @@ Larger work is planned as a user story (label `User Story`, title `[US-NN] ...`)
 title `[US-NN-MM] ...`). Pick a sub-issue, not the story. A sub-issue that says "Start after ..." depends on another
 one being merged first.
 
+Every issue names the skill it changes, so you know which folder you will work in:
+
+- **Title:** `[US-NN-MM] <skill>: <change>`, for example `[US-01-01] harness-engineering: Add the guard hook script`.
+  A story uses the same form: `[US-NN] <skill>: <outcome>`.
+- **Label:** `skill: <name>`, for example
+  [`skill: harness-engineering`](https://github.com/FarukValjevac/agent-skills/labels/skill%3A%20harness-engineering).
+  Filter by it to see only one skill's issues.
+- An issue that changes the repository itself, not a skill (CI, the root README, these documents), has no skill in
+  the title and no `skill:` label.
+
 ## Development loop
 
 You need two things: Python 3 (any recent version, for the skill check) and

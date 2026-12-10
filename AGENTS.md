@@ -34,6 +34,8 @@ There are no unit tests. A change to a script is tested by running it by hand, o
   `git`, `gh` and `jq` as external tools, and only when the skill's README lists them.
 - Instructions are short sentences, one action each. Every hook event, settings key or CLI flag must exist in the
   agent's documentation; never invent one.
+- Issues name their skill: title `[US-NN-MM] <skill>: <change>` (stories `[US-NN] <skill>: <outcome>`) and the
+  label `skill: <name>`. Repository-wide issues have neither.
 - Commits and pull request titles: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`, imperative,
   under 72 characters. One issue, one branch (`<issue>-<slug>`), one pull request with `Closes #<issue>`.
 - The skill's README and the root README describe only what works today; update them in the same pull request.
