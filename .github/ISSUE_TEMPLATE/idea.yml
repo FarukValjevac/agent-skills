@@ -1,0 +1,41 @@
+name: Idea for a skill
+description: Something a skill should do that it does not do yet, or a new skill.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - agents-md-from-codebase
+        - github-story-to-merge
+        - harness-engineering
+        - A new skill
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What goes wrong today, or what you have to do by hand.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What the skill should do
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How you would know it works
+      description: A check, a command or a result someone can see.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Agent documentation it relies on
+      description: A link, if the idea uses a hook event, setting or flag of the agent.
+      placeholder: https://

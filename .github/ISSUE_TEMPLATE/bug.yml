@@ -1,0 +1,48 @@
+name: Bug report
+description: A skill or one of its scripts did the wrong thing, or failed.
+labels: [bug]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - agents-md-from-codebase
+        - github-story-to-merge
+        - harness-engineering
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: Claude Code 2.x
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Project type
+      description: Language and build tool of the project you ran it in. Leave out anything private.
+      placeholder: TypeScript, pnpm
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked
+      description: The prompt, or the script and arguments you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: The output or what went wrong. Leave out tokens, private names and paths.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
