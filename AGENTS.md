@@ -10,7 +10,7 @@ is no build and no package; the repository is installable as a Claude Code plugi
 |---|---|
 | Skill check (front matter, names, links, marketplace), as CI | `python3 .github/scripts/validate_skills.py` |
 | Shell lint, as CI | `shellcheck skills/*/scripts/*.sh` |
-| Try a script | run it without arguments for its usage; hook scripts read a JSON event on stdin (see `CONTRIBUTING.md`) |
+| Try a script | run it without arguments for its usage; hook scripts read a JSON event on stdin: `echo '{"session_id": "test", "tool_name": "Bash", "tool_input": {"command": "ls"}}' \| CLAUDE_PROJECT_DIR=<test-project> sh skills/harness-engineering/scripts/run-checks.sh fast` |
 
 There are no unit tests. A change to a script is tested by running it by hand, on a passing and a failing case.
 
@@ -45,4 +45,4 @@ There are no unit tests. A change to a script is tested by running it by hand, o
 ## Definition of done
 
 The skill check and ShellCheck pass, every changed script was run by hand with its exit codes noted in the pull
-request, and the READMEs match the change. Details: `CONTRIBUTING.md`.
+request, and the READMEs match the change.

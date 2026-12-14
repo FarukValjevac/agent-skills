@@ -72,10 +72,6 @@ None beyond an agent that can read files and run shell commands in your reposito
 - [AGENTS.md](https://agents.md): the open format this skill writes.
 - [Write-up on faruk-valjevac.at](https://www.faruk-valjevac.at/work/agents-md-from-codebase/): the problem, the decisions behind the skill and what came out of it.
 
-## Contributing
-
-Contributions are welcome. One guide covers all skills in this repository: [CONTRIBUTING.md](../../CONTRIBUTING.md) (setup, how a skill is built, picking an issue). Open issues: [`contributions welcome`](https://github.com/FarukValjevac/agent-skills/labels/contributions%20welcome).
-
 ## License
 
 [MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

@@ -185,10 +185,6 @@ scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-numb
 - [agents-md-from-codebase](../agents-md-from-codebase/): writes an accurate `AGENTS.md`, so the agent knows your project's commands and conventions before it starts.
 - [Write-up on faruk-valjevac.at](https://www.faruk-valjevac.at/work/github-story-to-merge/): the problem, the decisions behind the skill and what came out of it.
 
-## Contributing
-
-Contributions are welcome. One guide covers all skills in this repository: [CONTRIBUTING.md](../../CONTRIBUTING.md) (setup, how a skill is built, picking an issue). Open issues: [`contributions welcome`](https://github.com/FarukValjevac/agent-skills/labels/contributions%20welcome).
-
 ## License
 
 [MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

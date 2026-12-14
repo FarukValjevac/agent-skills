@@ -97,10 +97,6 @@ CI runs on every push and pull request:
 
 Run the skill check locally with `python3 .github/scripts/validate_skills.py`.
 
-## Contributing
-
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, how a skill is built and how to pick an issue. Issues open to everyone are labelled [`contributions welcome`](https://github.com/FarukValjevac/agent-skills/labels/contributions%20welcome); small ones also carry [`good first issue`](https://github.com/FarukValjevac/agent-skills/labels/good%20first%20issue). Security problems go through private reporting: see [SECURITY.md](SECURITY.md).
-
 ## License
 
 [MIT](LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

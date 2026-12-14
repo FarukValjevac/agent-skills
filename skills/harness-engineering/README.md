@@ -86,10 +86,6 @@ The skill comes out of [Harness-Lab](https://github.com/FarukValjevac/Harness-La
 - [agents-md-from-codebase](../agents-md-from-codebase/): writes the AGENTS.md this skill builds on.
 - [github-story-to-merge](../github-story-to-merge/): takes the specified work from user story to merged pull request.
 
-## Contributing
-
-Contributions are welcome. One guide covers all skills in this repository: [CONTRIBUTING.md](../../CONTRIBUTING.md) (setup, how a skill is built, picking an issue). Open issues: [`contributions welcome`](https://github.com/FarukValjevac/agent-skills/labels/contributions%20welcome).
-
 ## License
 
 [MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)
