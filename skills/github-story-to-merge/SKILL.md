@@ -1,6 +1,6 @@
 ---
 name: github-story-to-merge
-description: Turn a feature described in plain words into delivered code on GitHub. From one prompt it plans a user story with acceptance criteria and sub-issues on a project board, then works one branch per sub-issue with prefixed commits, a pull request that closes the issue, green CI, a merge and full cleanup. The entry point is the user describing what to build and how far to go (plan only, stop at the pull requests, or merge), or naming an existing story to continue. Use when the user asks to plan, track or ship a feature, story or task through GitHub issues, branches and pull requests, or says "work like a team", "use the board", "one branch per issue" or similar.
+description: Turn a feature described in plain words into delivered code on GitHub. From one prompt it plans a user story with acceptance criteria and sub-issues on a project board, then works one branch per sub-issue with prefixed commits, a pull request that closes the issue, green CI, a merge and full cleanup. The entry point is the user describing what to build and how far to go (plan only, stop at the pull requests, or merge), or naming an existing story to continue. Use when the user asks to plan, track or ship a feature, story or task through GitHub issues, branches and pull requests, or says "work like a team", "use the board", "one branch per issue" or similar. Also use to continue or close a story already on the board, or to clean up branches left over from merged pull requests.
 ---
 
 # GitHub story to merge
@@ -55,7 +55,7 @@ For one sub-issue at a time, in order:
 5. **Verify locally** with the project's real commands (lint, type check, tests, build). Do not open a pull request on red.
 6. **Commit** with a prefix: `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `ci:`, `chore:`. Subject in the imperative, under 72 characters, saying what changes for the user or the code.
 7. **Pull request:** `gh pr create --title "<prefix>: <subject>" --body "Closes #<n>"` plus a short summary, how it was verified, and whether docs changed. Add `--assignee @me` if the user wants to be assigned, and `--reviewer <login>,...` for the reviewers they named (CODEOWNERS are requested automatically; you cannot request the PR's own author). Move the issue to *In review*.
-8. **Wait for CI:** `gh pr checks --watch`. If a check fails, read the log (`gh run view --log-failed`), fix on the same branch, push, wait again. Never merge on red, never skip hooks or checks.
+8. **Wait for CI:** `gh pr checks --watch`. If a check fails, read the log (`gh run view --log-failed`), fix on the same branch, push, wait again. Do not merge on red or skip hooks and checks: green CI is the only evidence the change works, and a bypass hides the failure from the next person.
 9. **Merge and clean up** if the user allowed you to merge; otherwise stop here and hand over the PR link. Run `scripts/merge-and-clean.sh <pr> "<prefix>: <subject>"`. It:
    - stops on merge conflicts, on a missing required approval and on requested changes; report which and wait (a requested review is a person's call, not something to work around);
    - merges the base branch into the PR branch if the base has moved on, and waits for CI to run again on the updated branch;
@@ -64,7 +64,7 @@ For one sub-issue at a time, in order:
    If CI fails after the update, `git switch <branch> && git pull` before fixing, because the update commit exists only on GitHub. If the user did not allow merging, still remove the branch once they merge the PR themselves (`scripts/sweep-branches.sh --delete` does it).
 10. **Tick and close out:** run `scripts/tick-criteria.sh <owner>/<repo> <n>` to list the sub-issue's criteria, then tick each one the merged work meets (`… <n> 1 2 3`, or `all`). Then do the same on the story for the criteria this sub-issue completed. A story criterion that needs work from later sub-issues stays unticked. Move the sub-issue to *Done*.
 
-`git status` must be clean and only the default branch must remain locally before the next sub-issue starts.
+Start the next sub-issue only when `git status` is clean and only the default branch remains locally. Leftover changes or branches leak into the next pull request and break its single concern.
 
 ## 3. Close the story
 
@@ -73,7 +73,7 @@ When every sub-issue is merged, check the story's remaining criteria against the
 ## Rules
 
 - **Ask before the irreversible.** Creating issues and branches is fine once the user asked for this workflow. Merging, force-pushing, deleting branches you did not create, and closing issues you did not open need the user's go-ahead unless they already gave it. Branches `sweep-branches.sh` finds are the exception: their work is already merged, so remove them and report it.
-- **Never on `main` directly.** If you find yourself on the default branch with changes, create the branch first, then commit.
+- **Never on `main` directly.** A commit on the default branch skips the pull request, its CI and its review. If you find yourself on the default branch with changes, create the branch first, then commit.
 - **One concern per pull request.** If a review or CI fix grows into new work, open a new sub-issue.
 - **Report faithfully.** If CI is red or a criterion is unmet, say so with the output; do not mark it done.
 - **No secrets in issues, commits or PR text.** No tokens, `.env` contents or customer data.

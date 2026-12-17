@@ -76,9 +76,9 @@ The skills are plain Markdown and shell scripts. For agents that support the Age
 .
 ├── assets/                        # skill logos and the repo's social preview image
 ├── skills/
-│   ├── agents-md-from-codebase/   # SKILL.md, README.md, references/
-│   ├── github-story-to-merge/     # SKILL.md, README.md, scripts/, references/
-│   └── harness-engineering/       # SKILL.md, README.md, scripts/, assets/, references/
+│   ├── agents-md-from-codebase/   # SKILL.md, README.md, references/, evals/
+│   ├── github-story-to-merge/     # SKILL.md, README.md, scripts/, references/, evals/
+│   └── harness-engineering/       # SKILL.md, README.md, scripts/, assets/, references/, evals/
 ├── .claude-plugin/
 │   └── marketplace.json           # makes the repo installable with /plugin
 └── .github/

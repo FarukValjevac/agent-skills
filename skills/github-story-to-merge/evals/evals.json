@@ -1,0 +1,23 @@
+{
+  "skill_name": "github-story-to-merge",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a feature where customers can export their invoices as CSV. Just plan it on the board, don't write code yet.",
+      "expected_output": "A [US-NN] user story with acceptance criteria and the User Story label, small [US-NN-MM] sub-issues linked as real sub-issues, all on the board in a sprint; no branches or code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add a --dry-run flag to the CLI. Work like a team: issue, branch, PR, and stop at the pull request so I can review.",
+      "expected_output": "An issue, a branch named <issue>-<slug>, prefixed commits, a README update for the new flag, a pull request with Closes #<n> and green CI; no merge.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Continue US-04 on the board and merge each PR once CI is green, then close the story.",
+      "expected_output": "Open sub-issues worked one at a time, each merged with merge-and-clean.sh after green CI, criteria ticked, and the story closed with close-story.sh only when every criterion is met.",
+      "files": []
+    }
+  ]
+}

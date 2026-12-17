@@ -1,0 +1,23 @@
+{
+  "skill_name": "harness-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Claude keeps telling me it's done when the tests are still failing. Make it so it can't finish until lint and tests pass in this repo.",
+      "expected_output": "The real commands taken from CI, split into fast and done stages in .claude/harness-checks.conf, run-checks.sh installed as a hook, settings merged, and the hook tested by hand with exit 0 and exit 2.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Audit how well this repo is set up for coding agents and tell me the biggest gaps.",
+      "expected_output": "The audit table from references/audit.md with a status and evidence for each part, commands actually run, and the three biggest gaps in order; nothing installed without asking.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want a second agent to review Claude's diffs against the acceptance criteria before it says a task is finished.",
+      "expected_output": "The reviewer agent installed as .claude/agents/reviewer.md with project rules added to the rubric, and the review step added to the definition of done with at most 2 rounds.",
+      "files": []
+    }
+  ]
+}

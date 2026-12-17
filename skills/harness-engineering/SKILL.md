@@ -1,6 +1,6 @@
 ---
 name: harness-engineering
-description: Audit and build the harness around a coding agent in a repository, so its work is guided, checked and reviewed instead of trusted. It finds the gaps, then installs checks the agent cannot skip (hooks that run lint, types and tests before it may finish), a reviewer subagent with a fixed rubric, task specs with acceptance criteria, a failure log that turns repeated mistakes into rules, and a small eval to measure what each part adds. Use when the user wants agents to stop saying "done" when they aren't, asks to make Claude Code (or another agent) more reliable in a repo, mentions harness engineering, hooks for checks, an agent reviewer, or agent evals.
+description: Audit and build the harness around a coding agent in a repository, so its work is guided, checked and reviewed instead of trusted. It finds the gaps, then installs checks the agent cannot skip (hooks that run lint, types and tests before it may finish), a reviewer subagent with a fixed rubric, task specs with acceptance criteria, a failure log that turns repeated mistakes into rules, and a small eval to measure what each part adds. Use when the user wants agents to stop saying "done" when they aren't, asks to make Claude Code (or another agent) more reliable in a repo, mentions harness engineering, hooks for checks, an agent reviewer, or agent evals. Also use when the user complains that the agent claims tests pass when they fail, ignores AGENTS.md, or keeps making the same mistake.
 ---
 
 # Harness engineering
@@ -42,7 +42,7 @@ Follow [references/checks.md](references/checks.md):
 3. Test it by hand: exit 0 on the clean tree, exit 2 with a short report after a deliberate break. Undo the break.
 4. Turn architecture rules that are only written down into a check in the done stage.
 
-If a done check already fails before any change, tell the user and agree what to do before you install the hook. Never weaken, skip or delete a check to make work pass.
+If a done check already fails before any change, tell the user and agree what to do before you install the hook. Do not weaken, skip or delete a check to make work pass: a silenced check still shows green, and the user then trusts a result that proves nothing.
 
 ## 5. Reviewer
 
