@@ -18,7 +18,7 @@ There are no unit tests. A change to a script is tested by running it by hand, o
 
 - `skills/<name>/SKILL.md`: what the agent loads. Front matter `name` (equals the folder) and `description`.
 - `skills/<name>/references/`: details a step links to. `scripts/`: POSIX shell. `assets/`: files copied into the
-  user's project. `README.md`: for people.
+  user's project. `README.md`: for people. `evals/evals.json`: test prompts in the skill-creator format.
 - `skills/agents-md-from-codebase/`: writes an AGENTS.md from a codebase.
 - `skills/github-story-to-merge/`: user story, sub-issues, board, branch, pull request, merge, cleanup.
 - `skills/harness-engineering/`: audits and builds the harness: check hooks (`scripts/run-checks.sh`), reviewer

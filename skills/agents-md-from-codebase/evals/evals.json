@@ -1,0 +1,23 @@
+{
+  "skill_name": "agents-md-from-codebase",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an AGENTS.md for this project. It's a TypeScript monorepo with pnpm workspaces and the agents keep running `npm test` instead of our real test command.",
+      "expected_output": "An AGENTS.md under about 150 lines whose commands come from package.json and CI and were run, with a folder map, conventions, traps and a definition of done; unsure points marked TODO(confirm):.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "our CLAUDE.md is from last year and half the commands in it don't exist anymore, can you fix it up so claude stops tripping over it",
+      "expected_output": "The existing file is diffed against the repo, stale commands and folders are fixed in place, still-correct wording is kept, and the changes are listed for the user.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Set up this Python repo so Cursor, Codex and Claude Code all get the same project instructions.",
+      "expected_output": "One AGENTS.md as the source of truth, plus pointers (CLAUDE.md with @AGENTS.md, a Cursor rule) offered instead of copies.",
+      "files": []
+    }
+  ]
+}

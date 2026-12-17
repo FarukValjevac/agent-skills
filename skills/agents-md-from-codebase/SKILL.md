@@ -1,6 +1,6 @@
 ---
 name: agents-md-from-codebase
-description: Write or refresh an AGENTS.md for a repository by reading the actual codebase, so coding agents (Claude Code, Cursor, Codex, Copilot and others) know the layout, the real commands, the conventions and the traps from the first message. Use when the user asks for an AGENTS.md, CLAUDE.md or agent instructions, wants an agent to "understand the project", is onboarding agents to a repo, or when agents keep running wrong commands or breaking conventions.
+description: Write or refresh an AGENTS.md for a repository by reading the actual codebase, so coding agents (Claude Code, Cursor, Codex, Copilot and others) know the layout, the real commands, the conventions and the traps from the first message. Use when the user asks for an AGENTS.md, CLAUDE.md or agent instructions, wants an agent to "understand the project", is onboarding agents to a repo, or when agents keep running wrong commands or breaking conventions. Also use when the user wants a repository set up for Claude Code or another coding agent without naming the file, or says the existing agent instructions are out of date.
 ---
 
 # AGENTS.md from codebase
@@ -19,7 +19,7 @@ Work through these and take notes. Skip what does not exist.
 
 ## 2. Verify the commands
 
-Run the install, lint, type-check and test commands you are about to document (with the user's permission if they are slow, need network or touch services). Record what passed. If a command fails on a clean checkout, write it down as a known issue rather than leaving it out. Never invent a command that you have not seen in the repo.
+Run the install, lint, type-check and test commands you are about to document (with the user's permission if they are slow, need network or touch services). Record what passed. If a command fails on a clean checkout, write it down as a known issue rather than leaving it out. Do not invent a command you have not seen in the repo: agents run what AGENTS.md says and trust the result.
 
 ## 3. Write AGENTS.md
 
