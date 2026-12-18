@@ -1,0 +1,26 @@
+[
+  {
+    "query": "let's ship the csv export for invoices properly: story on the board, one PR per piece, merge when green",
+    "should_trigger": true
+  },
+  {
+    "query": "pick up US-04 again, two sub-issues are still open, work through them and close the story when it's done",
+    "should_trigger": true
+  },
+  {
+    "query": "there are like 15 old branches on origin from PRs we already merged, clean them up",
+    "should_trigger": true
+  },
+  {
+    "query": "Review PR #212 and leave comments on anything that looks wrong.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a GitHub Actions workflow that runs pytest on every push to main.",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the difference between a squash merge and a rebase merge?",
+    "should_trigger": false
+  }
+]

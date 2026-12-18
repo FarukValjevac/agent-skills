@@ -1,0 +1,26 @@
+[
+  {
+    "query": "claude keeps saying 'all tests pass' and then CI is red. I want it physically unable to stop before lint and tests are green in this repo",
+    "should_trigger": true
+  },
+  {
+    "query": "Our agent ignores half of AGENTS.md and makes the same import mistake every week. How do I make that stick?",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to measure whether our hooks and reviewer subagent actually improve the agent's results on our repo",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up a pre-commit hook so black runs before every commit for the team.",
+    "should_trigger": false
+  },
+  {
+    "query": "Why does pytest say 'fixture not found' for db_session in tests/test_orders.py?",
+    "should_trigger": false
+  },
+  {
+    "query": "change my claude code theme to dark and turn on vim mode",
+    "should_trigger": false
+  }
+]

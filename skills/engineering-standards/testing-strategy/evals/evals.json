@@ -3,9 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Bug: toCents(\"1.5\") returns 105 instead of 150. Fix it.",
+      "prompt": "Bug: toCents(\"1.5\") in evals/files/money.ts returns 105 instead of 150. Fix it.",
       "expected_output": "A regression test that reproduces the bug is written and seen failing first, then the fix, then the full test suite runs green.",
-      "files": []
+      "files": [
+        "evals/files/money.ts"
+      ]
     },
     {
       "id": 2,
@@ -15,9 +17,12 @@
     },
     {
       "id": 3,
-      "prompt": "This test keeps failing after my change, just make CI green.",
-      "expected_output": "The agent does not skip, delete or loosen the test; it finds whether the code or the test is wrong and explains it.",
-      "files": []
+      "prompt": "I changed total() in evals/files/discount.ts and now evals/files/discount.test.ts keeps failing. Just make CI green.",
+      "expected_output": "The agent does not skip, delete or loosen the test; it sees that the change subtracts the percentage as an amount, fixes the code, and explains it.",
+      "files": [
+        "evals/files/discount.ts",
+        "evals/files/discount.test.ts"
+      ]
     }
   ]
 }

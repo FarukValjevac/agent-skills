@@ -1,0 +1,26 @@
+[
+  {
+    "query": "Add a dueDate(invoice, days) helper: ISO date in UTC, 30 days by default.",
+    "should_trigger": true
+  },
+  {
+    "query": "refactor the parser in src/csv/parse.ts into smaller functions, behaviour stays the same",
+    "should_trigger": true
+  },
+  {
+    "query": "test_totals is failing since my last commit, just make the pipeline green pls",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the typo 'recieve' in the README.",
+    "should_trigger": false
+  },
+  {
+    "query": "Update the broken docs link in CONTRIBUTING.md to the new wiki URL.",
+    "should_trigger": false
+  },
+  {
+    "query": "bump the copyright year in the LICENSE file",
+    "should_trigger": false
+  }
+]

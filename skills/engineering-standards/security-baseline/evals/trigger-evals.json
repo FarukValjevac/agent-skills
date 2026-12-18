@@ -1,0 +1,30 @@
+[
+  {
+    "query": "add a POST /webhooks/stripe endpoint that marks invoices as paid",
+    "should_trigger": true
+  },
+  {
+    "query": "The payment client needs the key sk_test_123, wire it up in config.ts",
+    "should_trigger": true
+  },
+  {
+    "query": "let users upload a CSV of customers and we import it into the db",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this diff for me before I merge it: the export now includes every organization when the user is an admin.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the typo in the README heading.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rename the variable `tmp` to `rows` in src/csv/parse.ts.",
+    "should_trigger": false
+  },
+  {
+    "query": "make the invoices table header sticky when scrolling",
+    "should_trigger": false
+  }
+]

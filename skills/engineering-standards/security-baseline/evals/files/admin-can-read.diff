@@ -1,0 +1,11 @@
+--- a/src/invoices/access.ts
++++ b/src/invoices/access.ts
+@@ -1,7 +1,10 @@
+ import type { Invoice, User } from "../types.js";
+ 
+ export function canRead(user: User, invoice: Invoice): boolean {
++  if (user.role === "admin") {
++    return true;
++  }
+   return user.organizationId === invoice.organizationId;
+ }

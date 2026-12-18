@@ -1,6 +1,6 @@
 ---
 name: security-baseline
-description: Security checklist for writing and reviewing code. Use when a change touches secrets or configuration, user input, authentication or authorization, files or shell commands, dependencies, logging, or anything reachable over a network, and when reviewing any diff.
+description: Security checklist for writing and reviewing code. Use while writing any change that touches secrets, API keys or configuration, user input, authentication or authorization, files, shell commands, SQL, dependencies, logging, webhooks, data exports or anything reachable over a network, even when the user does not mention security. Also use when reviewing any diff.
 ---
 
 # Security baseline

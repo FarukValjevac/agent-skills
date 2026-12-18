@@ -10,7 +10,7 @@ Agents tend to write tests after the code, shaped by the code, that pass whether
 ## Quick start
 
 1. Install the skill (see [Installation](#installation)).
-2. Ask for a change as usual, e.g. **"Fix: discounts over 100% are accepted."** The skill loads when tests are written or reviewed.
+2. Ask for a change as usual, e.g. **"Fix: discounts over 100% are accepted."** The skill loads whenever a change alters behaviour, tests are written or reviewed, or a test fails.
 3. Expect a failing test first, then the fix, then the full test suite green.
 
 ## What it covers

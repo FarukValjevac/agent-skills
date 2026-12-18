@@ -1,0 +1,26 @@
+[
+  {
+    "query": "scaffold a small node cli in typescript that sums invoice totals from a csv",
+    "should_trigger": true
+  },
+  {
+    "query": "tsc says 'first' is possibly undefined in first-invoice.ts, make it build",
+    "should_trigger": true
+  },
+  {
+    "query": "add axios so we can call the exchange-rate API",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a Python script that converts invoices.csv to JSON.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the typo in the README heading.",
+    "should_trigger": false
+  },
+  {
+    "query": "What does the `satisfies` keyword do in TypeScript? Just explain, no code changes.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "query": "can you set this repo up so claude code actually knows how to run our tests? it keeps trying npm test but we use pnpm vitest",
+    "should_trigger": true
+  },
+  {
+    "query": "Our CLAUDE.md still mentions the old `make dev` target and the src/legacy folder we deleted in March. Bring it up to date with the repo.",
+    "should_trigger": true
+  },
+  {
+    "query": "We're onboarding Cursor and Codex next sprint, I want one file with the commands and folder map they can all read",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a README for the invoice-tools repo aimed at new human contributors: install steps, screenshots, a short FAQ.",
+    "should_trigger": false
+  },
+  {
+    "query": "add a CONTRIBUTING.md section on how we name branches",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain to me how this monorepo is structured, I'm new here and just want to understand it, no files please",
+    "should_trigger": false
+  }
+]

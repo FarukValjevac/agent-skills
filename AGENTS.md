@@ -8,7 +8,7 @@ repository is installable as a Claude Code plugin marketplace.
 
 | Task | Command |
 |---|---|
-| Skill check (front matter, names, links, marketplace), as CI | `python3 .github/scripts/validate_skills.py` |
+| Skill check (front matter, names, links, eval sets, marketplace), as CI | `python3 .github/scripts/validate_skills.py` |
 | Shell lint, as CI | `shellcheck skills/*/scripts/*.sh` |
 | Try a script | run it without arguments for its usage; hook scripts read a JSON event on stdin: `echo '{"session_id": "test", "tool_name": "Bash", "tool_input": {"command": "ls"}}' \| CLAUDE_PROJECT_DIR=<test-project> sh skills/harness-engineering/scripts/run-checks.sh fast` |
 
@@ -21,7 +21,9 @@ There are no unit tests. A change to a script is tested by running it by hand, o
   - a bundle: `skills/<bundle>/README.md` plus one folder per skill, `skills/<bundle>/<skill>/SKILL.md`.
 - `<skill>/SKILL.md`: what the agent loads. Front matter `name` (equals the skill folder) and `description`.
 - `<skill>/references/`: details a step links to. `scripts/`: POSIX shell. `assets/`: files copied into the
-  user's project. `README.md`: for people. `evals/evals.json`: test prompts in the skill-creator format.
+  user's project. `README.md`: for people. `evals/`: skill-creator test sets, both required: `evals.json`
+  (task prompts, sample inputs in `evals/files/`) and `trigger-evals.json` (prompts that should and should not
+  load the skill).
 - `skills/agents-md-from-codebase/`: writes an AGENTS.md from a codebase.
 - `skills/github-story-to-merge/`: user story, sub-issues, board, branch, pull request, merge, cleanup.
 - `skills/harness-engineering/`: audits and builds the harness: check hooks (`scripts/run-checks.sh`), reviewer
