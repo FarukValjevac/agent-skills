@@ -13,6 +13,7 @@ Rate each part **missing**, **partial** or **in place**, with the evidence (a fi
 | **Long-job memory** | Multi-session work has a feature list only checks can mark passed, a progress file, one commit per feature. | `progress.md`, `features.json`, `.claude/` |
 | **Failure log** | Repeated agent mistakes are written down and turned into rules or checks. | `.claude/lessons.md`, retro notes |
 | **Measurement** | There is a way to tell whether a harness change helped: a few tasks with hidden tests, run with and without it. | `evals/`, benchmark scripts |
+| **Subagent tools** | Each subagent gets only the tools its job needs: every agent lists its `tools` (an agent without a `tools` line gets every tool), and no reviewing or read-only agent has `Edit`, `Write` or a `Bash` without a hook that limits it, such as `reviewer-bash.sh` for read-only git. | The `tools` line in the front matter of each file in `.claude/agents/`; `PreToolUse` hooks in `.claude/settings.json` |
 | **Sandbox and permissions** | The agent's commands are limited to what the task needs; secrets are out of reach. | `.claude/settings.json` `permissions`, devcontainer, CI secrets setup |
 
 ## Report format

@@ -18,7 +18,7 @@ Coding agents say "done" when they aren't. They skip the tests, miss an acceptan
 
 ## What you get
 
-- **An audit** of ten parts of your harness (guides, task specs, fast and done checks, architecture rules, reviewer, long-job memory, failure log, measurement, permissions), each rated with evidence, and the three biggest gaps.
+- **An audit** of eleven parts of your harness (guides, task specs, fast and done checks, architecture rules, reviewer, long-job memory, failure log, measurement, subagent tools, permissions), each rated with evidence, and the three biggest gaps.
 - **Checks the agent cannot skip.** In Claude Code, hooks run your linter after every edit and your full CI checks before the agent may finish. Failures go back to the agent as a short report. After 3 failed attempts it stops and tells you the work is not done.
 - **A reviewer subagent** with a fixed rubric that sees only the task and the diff, checks every acceptance criterion and approves or rejects with reasons. A hook limits its shell to read-only git, so it cannot fix what it judges.
 - **Task specs** with checkable acceptance criteria and an out-of-scope list.
