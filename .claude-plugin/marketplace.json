@@ -1,12 +1,12 @@
 {
-  "name": "agent-skills",
+  "name": "faruk-agent-skills",
   "owner": {
     "name": "Faruk Valjevac",
     "url": "https://faruk-valjevac.at"
   },
   "metadata": {
     "description": "Skills for coding agents: workflow skills (an accurate AGENTS.md, features shipped from user story to merged pull request, a harness that checks and reviews the agent's work) and engineering standards for testing, security and TypeScript.",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
