@@ -43,7 +43,8 @@
       "strict": false,
       "skills": [
         "./skills/testing-strategy",
-        "./skills/security-baseline"
+        "./skills/security-baseline",
+        "./skills/stack-typescript"
       ]
     }
   ]
