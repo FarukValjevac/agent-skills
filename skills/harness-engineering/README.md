@@ -31,7 +31,7 @@ In Claude Code, from the [agent-skills](../../README.md) marketplace:
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
-/plugin install harness-engineering@agent-skills
+/plugin install harness-engineering@faruk-agent-skills
 ```
 
 Or copy this folder into `~/.claude/skills/harness-engineering` (all projects) or `.claude/skills/harness-engineering` (one project). See the [main README](../../README.md#installation) for other agents.
