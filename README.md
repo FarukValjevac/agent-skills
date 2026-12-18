@@ -23,6 +23,7 @@ You can install them there, or manually from the skills listed below (see [Insta
 | <img src="assets/logos/github-story-to-merge.png" width="40" alt=""><br>[github-story-to-merge](skills/github-story-to-merge/) | Describe a feature in plain words and it takes it from user story to merged code on GitHub: sub-issues in sprints on a project board, one branch per issue, prefixed commits, a pull request that closes the issue, green CI, squash merge, ticked acceptance criteria and no leftover branches. | [problem, decisions, results](https://www.faruk-valjevac.at/work/github-story-to-merge/) |
 | <img src="assets/logos/harness-engineering.png" width="40" alt=""><br>[harness-engineering](skills/harness-engineering/) | Audits the harness around your coding agent and builds what's missing: hooks that run your checks after every edit and block "done" while lint, types or tests fail, a reviewer subagent that checks the diff against the acceptance criteria, task specs, a failure log that turns repeated mistakes into rules, and an eval to measure what each part adds. | Background: [Harness-Lab](https://github.com/FarukValjevac/Harness-Lab) |
 | [testing-strategy](skills/testing-strategy/) | Makes the agent prove changes with tests: written from the acceptance criteria and seen failing first, deterministic and offline, and never weakened to get to green. Part of the `engineering-standards` plugin. | |
+| [security-baseline](skills/security-baseline/) | A security checklist the agent applies while writing code and when reviewing a diff: secrets, input validation, tenant access checks, dependencies, logs, network. Anything it cannot meet is raised for your approval, never skipped. Part of the `engineering-standards` plugin. | |
 
 They work well together: the first tells the agent how your project is built and checked, the second how changes get from an idea to `main`, and the third makes sure the agent's work is checked and reviewed before it says it is done.
 
@@ -36,6 +37,7 @@ Each skill starts from one prompt in your own words, inside the repository you w
 | github-story-to-merge | "Plan this as a user story on our project board and stop at the pull requests: customers can export invoices as CSV." | A user story with sub-issues on the board, then one branch and pull request per sub-issue, up to where you said to stop |
 | harness-engineering | "Audit the harness for this repo and build what's missing." | An audit of your agent setup, then check hooks, a reviewer subagent and the other missing parts, uncommitted, for you to review |
 | testing-strategy | "Fix: discounts over 100% are accepted." (loads whenever tests are written or reviewed) | A failing regression test first, then the fix, then the full suite green |
+| security-baseline | "Review this diff for security problems." (also loads when code touches secrets, input or access) | Findings per checklist item, with location and fix |
 
 In Claude Code you can also call them directly: `/agents-md-from-codebase`, `/github-story-to-merge`, `/harness-engineering`.
 
@@ -82,6 +84,7 @@ The skills are plain Markdown and shell scripts. For agents that support the Age
 │   ├── agents-md-from-codebase/   # SKILL.md, README.md, references/, evals/
 │   ├── github-story-to-merge/     # SKILL.md, README.md, scripts/, references/, evals/
 │   ├── harness-engineering/       # SKILL.md, README.md, scripts/, assets/, references/, evals/
+│   ├── security-baseline/         # SKILL.md, README.md, evals/ (plugin: engineering-standards)
 │   └── testing-strategy/          # SKILL.md, README.md, evals/ (plugin: engineering-standards)
 ├── .claude-plugin/
 │   └── marketplace.json           # makes the repo installable with /plugin

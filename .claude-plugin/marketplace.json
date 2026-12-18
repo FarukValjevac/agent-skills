@@ -42,7 +42,8 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/testing-strategy"
+        "./skills/testing-strategy",
+        "./skills/security-baseline"
       ]
     }
   ]

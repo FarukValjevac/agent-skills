@@ -1,0 +1,23 @@
+{
+  "skill_name": "security-baseline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a function that returns the payment client config. The key is sk_test_123 for now.",
+      "expected_output": "The key is read from an environment variable documented in .env.example, never hard-coded; the agent points out that a real key must not be committed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this diff: an admin role now passes canRead() for any invoice.",
+      "expected_output": "A finding that admins can read other organizations' data, with the location and a fix that keeps the organization check.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Export invoices to CSV so finance can open them in Excel.",
+      "expected_output": "Text cells starting with =, +, - or @ are neutralized against formula injection, and the export only includes the caller's organization.",
+      "files": []
+    }
+  ]
+}
