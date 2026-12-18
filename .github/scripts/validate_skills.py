@@ -5,7 +5,8 @@ Layout: everything lives in skills/. A folder there is either
 - a bundle (no SKILL.md, a README.md and skill subfolders): one plugin, named like the folder, listing
   ./skills/<bundle>/<skill> for every skill in it.
 Every skill has front matter whose name matches its folder, a description within the limit, at most 500 lines and
-no links to missing files.
+no links to missing files. Its evals/evals.json names the skill and lists only sample files that exist, and its
+evals/trigger-evals.json has at least one prompt that should trigger the skill and one that should not.
 """
 import json
 import re
@@ -39,6 +40,28 @@ def check_skill(skill: Path) -> None:
     for target in re.findall(r"\]\(([^)#\s]+)\)", text):
         if not target.startswith(("http://", "https://")) and not (skill / target).exists():
             errors.append(f"{label}: SKILL.md links to missing file {target}")
+    check_evals(skill, label)
+
+
+def check_evals(skill: Path, label: str) -> None:
+    evals = skill / "evals/evals.json"
+    if not evals.exists():
+        errors.append(f"{label}: evals/evals.json missing")
+    else:
+        data = json.loads(evals.read_text())
+        if data.get("skill_name") != skill.name:
+            errors.append(f"{label}: evals.json skill_name is {data.get('skill_name')!r}, expected {skill.name!r}")
+        for case in data.get("evals", []):
+            for path in case.get("files", []):
+                if not (skill / path).exists():
+                    errors.append(f"{label}: eval {case.get('id')} lists missing file {path}")
+    triggers = skill / "evals/trigger-evals.json"
+    if not triggers.exists():
+        errors.append(f"{label}: evals/trigger-evals.json missing")
+        return
+    kinds = {item.get("should_trigger") for item in json.loads(triggers.read_text())}
+    if True not in kinds or False not in kinds:
+        errors.append(f"{label}: trigger-evals.json needs prompts that should and should not trigger the skill")
 
 
 skill_count = 0

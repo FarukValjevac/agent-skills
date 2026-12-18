@@ -1,11 +1,11 @@
 ---
 name: stack-typescript
-description: Conventions for TypeScript on Node.js projects. Use when creating or changing TypeScript code, scaffolding a new TypeScript project, adding dependencies, or setting up its lint, typecheck and test scripts and CI. Follow the project's own AGENTS.md where it differs.
+description: Conventions for TypeScript on Node.js projects. Use when creating or changing .ts files, tsconfig.json or package.json, scaffolding a TypeScript project or a Node script, adding or replacing a dependency, fixing a compiler error, or setting up lint, typecheck and test scripts and CI for TypeScript.
 ---
 
 # Stack: TypeScript on Node.js
 
-The project's own `AGENTS.md` and configs win over this skill. Use this for new projects and where the project says nothing.
+The project's own `AGENTS.md` and configs win over this skill. Use this for new projects and where the project says nothing. In an existing project, keep the libraries and tools it already uses; never migrate to the choices below without an issue for it.
 
 ## Project shape
 
@@ -31,14 +31,14 @@ Every project has these scripts: `format`, `format:check`, `lint`, `typecheck`, 
 
 ## Libraries
 
-| Need | Use | Avoid |
-|---|---|---|
-| Validation | `zod` | hand-written checks |
-| YAML | `yaml` | `js-yaml` |
-| Tests | `vitest` | jest |
-| HTTP client | built-in `fetch` | axios, request |
-| Run TypeScript | `tsx` | ts-node |
-| Format and lint | Prettier, ESLint flat config | TSLint, per-file style rules |
+| Need | Use | Avoid | Why |
+|---|---|---|---|
+| Validation | `zod` | hand-written checks | One schema gives the runtime check and the type, so they cannot drift apart. |
+| YAML | `yaml` | `js-yaml` | Supports YAML 1.2 and keeps comments when a file is written back. |
+| Tests | `vitest` | jest | Runs ES modules and TypeScript without a transform setup. |
+| HTTP client | built-in `fetch` | axios, request | Built into Node, so no dependency; takes `AbortSignal.timeout`. |
+| Run TypeScript | `tsx` | ts-node | Runs ES modules with no loader flags or config. |
+| Format and lint | Prettier, ESLint flat config | TSLint, per-file style rules | TSLint is deprecated; flat config is ESLint's current format. |
 
 A new runtime dependency needs the project owner's approval; dev tools from this table do not.
 

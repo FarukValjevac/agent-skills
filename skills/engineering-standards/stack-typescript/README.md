@@ -18,7 +18,7 @@ Without conventions, agents mix module systems, add a new HTTP client per featur
 - **Project shape:** `package.json`, `tsconfig.json`, ESLint flat config, `src/` and `scripts/`.
 - **Scripts:** `format`, `lint`, `typecheck`, `test` and `check`, the same in CI.
 - **Code rules:** ES modules with `.js` imports, Zod-derived types, injected I/O, timeouts, no `any`.
-- **Libraries:** a short use/avoid table; new runtime dependencies need the owner's approval.
+- **Libraries:** a short use/avoid table with the reason for each; an existing project keeps its own choices, and new runtime dependencies need the owner's approval.
 
 ## Installation
 

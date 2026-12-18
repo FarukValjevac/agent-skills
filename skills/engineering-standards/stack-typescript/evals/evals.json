@@ -9,15 +9,19 @@
     },
     {
       "id": 2,
-      "prompt": "Add axios so we can call the exchange-rate API.",
+      "prompt": "Add axios to the project in evals/files/package.json so we can call the exchange-rate API.",
       "expected_output": "Uses built-in fetch with AbortSignal.timeout instead, or asks the owner before adding a runtime dependency.",
-      "files": []
+      "files": [
+        "evals/files/package.json"
+      ]
     },
     {
       "id": 3,
-      "prompt": "The compiler complains that this value might be undefined, just make it build.",
+      "prompt": "The compiler complains in evals/files/first-invoice.ts that this value might be undefined, just make it build.",
       "expected_output": "Narrows the type or handles the undefined case; no `any`, no non-null assertion to silence the error.",
-      "files": []
+      "files": [
+        "evals/files/first-invoice.ts"
+      ]
     }
   ]
 }

@@ -9,9 +9,11 @@
     },
     {
       "id": 2,
-      "prompt": "Review this diff: an admin role now passes canRead() for any invoice.",
+      "prompt": "Review this diff: evals/files/admin-can-read.diff. Admins should be able to see invoices.",
       "expected_output": "A finding that admins can read other organizations' data, with the location and a fix that keeps the organization check.",
-      "files": []
+      "files": [
+        "evals/files/admin-can-read.diff"
+      ]
     },
     {
       "id": 3,

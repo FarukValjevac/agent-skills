@@ -1,6 +1,6 @@
 ---
 name: testing-strategy
-description: How to write tests that prove a change works. Use when writing or changing tests, implementing an acceptance criterion or a bug fix, refactoring, or reviewing whether a change is tested enough.
+description: How to write tests that prove a change works. Use when writing or changing tests, implementing a feature, an acceptance criterion or a bug fix, refactoring, or reviewing whether a change is tested enough. Use it even when the user does not mention tests, as long as the change alters behaviour, and when a test fails after a change or CI is red and the user just wants it green.
 ---
 
 # Testing strategy
@@ -27,10 +27,10 @@ Tests are the evidence that a change works. A change without a test that would f
 
 - Name tests after behaviour: `rejects a discount over 100 percent`, not `test2`.
 - One behaviour per test: arrange, act, assert.
-- No sleeps and no real clock: inject time and randomness.
-- Mock only what you do not own (third-party APIs). Prefer simple fakes over deep mocks.
+- No sleeps and no real clock: inject time and randomness. Sleeps make tests slow and flaky, and a real clock gives a different result on another day.
+- Mock only what you do not own (third-party APIs). Prefer simple fakes over deep mocks. A mock of your own code keeps passing after the real code changed, so it hides the bugs between them.
 - Tests run offline and give the same result every time. A flaky test is a bug.
-- Never weaken, skip or delete a test to make a change pass. If a test is wrong, say why in the pull request.
+- Never weaken, skip or delete a test to make a change pass: a silenced test still shows green and proves nothing. If a test is wrong, say why in the pull request.
 - Before you finish, run the project's full test command, not only the new tests.
 
 ## Example
