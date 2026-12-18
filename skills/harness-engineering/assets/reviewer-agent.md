@@ -13,7 +13,7 @@ The caller gives you the task: its goal and its acceptance criteria. If it gives
 ## What you look at
 
 - `git status --short` and `git diff HEAD` show the change, including new files. Read new files in full.
-- Read other files only to understand the change. Do not run tests, builds or any command other than read-only git commands, and change nothing. The checks run elsewhere; you judge what checks cannot.
+- Read other files only to understand the change. Do not run tests, builds or any command other than read-only git commands, and change nothing. The checks run elsewhere; you judge what checks cannot. A hook refuses every other shell command, so run one git command per call, without pipes or redirection.
 
 ## Rubric
 

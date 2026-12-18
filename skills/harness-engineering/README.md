@@ -20,7 +20,7 @@ Coding agents say "done" when they aren't. They skip the tests, miss an acceptan
 
 - **An audit** of ten parts of your harness (guides, task specs, fast and done checks, architecture rules, reviewer, long-job memory, failure log, measurement, permissions), each rated with evidence, and the three biggest gaps.
 - **Checks the agent cannot skip.** In Claude Code, hooks run your linter after every edit and your full CI checks before the agent may finish. Failures go back to the agent as a short report. After 3 failed attempts it stops and tells you the work is not done.
-- **A reviewer subagent** with a fixed rubric that sees only the task and the diff, checks every acceptance criterion and approves or rejects with reasons.
+- **A reviewer subagent** with a fixed rubric that sees only the task and the diff, checks every acceptance criterion and approves or rejects with reasons. A hook limits its shell to read-only git, so it cannot fix what it judges.
 - **Task specs** with checkable acceptance criteria and an out-of-scope list.
 - **A failure log** that turns repeated mistakes into a check or a one-line rule, which you approve.
 - **An eval plan** to measure what the harness adds: bare versus full, and one part off at a time.
@@ -56,11 +56,13 @@ The entry point is one prompt in your own words, for example:
 .
 ├── SKILL.md                     # the workflow the agent follows
 ├── scripts/
-│   └── run-checks.sh            # runs the fast or done checks; the hooks call it
+│   ├── run-checks.sh            # runs the fast or done checks; the hooks call it
+│   └── reviewer-bash.sh         # limits the reviewer's shell to read-only git
 ├── assets/
 │   ├── harness-checks.conf      # which commands run in each stage
 │   ├── settings-hooks.json      # the hook entries for .claude/settings.json
 │   ├── reviewer-agent.md        # the reviewer subagent and its rubric
+│   ├── settings-reviewer.json   # the hook entry for reviewer-bash.sh
 │   └── task-spec.md             # task template with acceptance criteria
 └── references/
     ├── audit.md                 # what each harness part looks like when it is in place
@@ -76,6 +78,7 @@ The entry point is one prompt in your own words, for example:
 - An agent that can read files and run shell commands in your repository.
 - For hooks and the reviewer subagent: [Claude Code](https://docs.claude.com/en/docs/claude-code). Other agents get the same checks as a written definition of done, with CI as the hard gate.
 - `run-checks.sh` needs a POSIX shell, `git` and `cksum`, all standard on macOS and Linux.
+- `reviewer-bash.sh` needs a POSIX shell and [`jq`](https://jqlang.org). Without `jq` it refuses every shell command of the reviewer.
 
 ## Background
 
