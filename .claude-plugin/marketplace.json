@@ -35,6 +35,15 @@
       "skills": [
         "./skills/harness-engineering"
       ]
+    },
+    {
+      "name": "engineering-standards",
+      "description": "Shared engineering standards for coding agents: tests written from acceptance criteria, a security checklist, and TypeScript conventions.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/testing-strategy"
+      ]
     }
   ]
 }
