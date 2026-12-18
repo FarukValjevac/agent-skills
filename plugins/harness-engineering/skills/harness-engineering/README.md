@@ -1,8 +1,8 @@
-<img src="../../assets/logos/harness-engineering.png" width="80" alt="">
+<img src="../../../../assets/logos/harness-engineering.png" width="80" alt="">
 
 # harness-engineering
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../../../LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](SKILL.md)
 
 An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that builds the harness around your coding agent, so its work is guided, checked and reviewed instead of trusted.
@@ -27,14 +27,14 @@ Coding agents say "done" when they aren't. They skip the tests, miss an acceptan
 
 ## Installation
 
-In Claude Code, from the [agent-skills](../../README.md) marketplace:
+In Claude Code, from the [agent-skills](../../../../README.md) marketplace:
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
 /plugin install harness-engineering@faruk-agent-skills
 ```
 
-Or copy this folder into `~/.claude/skills/harness-engineering` (all projects) or `.claude/skills/harness-engineering` (one project). See the [main README](../../README.md#installation) for other agents.
+Or copy this folder into `~/.claude/skills/harness-engineering` (all projects) or `.claude/skills/harness-engineering` (one project). See the [main README](../../../../README.md#installation) for other agents.
 
 It is also listed for free on Agensi: [Coding Agent Guardrails: Checks, Reviewer, Evals](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals). Install it there with one click, or manually as above.
 
@@ -83,9 +83,9 @@ The skill comes out of [Harness-Lab](https://github.com/FarukValjevac/Harness-La
 
 ## Related
 
-- [agents-md-from-codebase](../agents-md-from-codebase/): writes the AGENTS.md this skill builds on.
-- [github-story-to-merge](../github-story-to-merge/): takes the specified work from user story to merged pull request.
+- [agents-md-from-codebase](../../../agents-md-from-codebase/skills/agents-md-from-codebase/): writes the AGENTS.md this skill builds on.
+- [github-story-to-merge](../../../github-story-to-merge/skills/github-story-to-merge/): takes the specified work from user story to merged pull request.
 
 ## License
 
-[MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)
+[MIT](../../../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

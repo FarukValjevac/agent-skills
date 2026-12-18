@@ -1,8 +1,8 @@
-<img src="../../assets/logos/agents-md-from-codebase.png" width="80" alt="">
+<img src="../../../../assets/logos/agents-md-from-codebase.png" width="80" alt="">
 
 # agents-md-from-codebase
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../../../LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](SKILL.md)
 
 An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that reads your repository and writes a short, accurate `AGENTS.md`, so coding agents know your project from the first message.
@@ -30,14 +30,14 @@ Anything the skill could not confirm is marked `TODO(confirm):` instead of guess
 
 ## Installation
 
-In Claude Code, from the [agent-skills](../../README.md) marketplace:
+In Claude Code, from the [agent-skills](../../../../README.md) marketplace:
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
 /plugin install agents-md-from-codebase@faruk-agent-skills
 ```
 
-Or copy this folder into `~/.claude/skills/agents-md-from-codebase` (all projects) or `.claude/skills/agents-md-from-codebase` (one project). See the [main README](../../README.md#installation) for other agents.
+Or copy this folder into `~/.claude/skills/agents-md-from-codebase` (all projects) or `.claude/skills/agents-md-from-codebase` (one project). See the [main README](../../../../README.md#installation) for other agents.
 
 It is also listed for free on Agensi: [AGENTS.md Generator: Accurate Instructions for AI Agents](https://www.agensi.io/skills/agents-md-generator-accurate-instructions-for-ai-agents). Install it there with one click, or manually as above.
 
@@ -68,10 +68,10 @@ None beyond an agent that can read files and run shell commands in your reposito
 
 ## Related
 
-- [github-story-to-merge](../github-story-to-merge/): plan a feature as a user story and take each sub-issue from branch to merged pull request.
+- [github-story-to-merge](../../../github-story-to-merge/skills/github-story-to-merge/): plan a feature as a user story and take each sub-issue from branch to merged pull request.
 - [AGENTS.md](https://agents.md): the open format this skill writes.
 - [Write-up on faruk-valjevac.at](https://www.faruk-valjevac.at/work/agents-md-from-codebase/): the problem, the decisions behind the skill and what came out of it.
 
 ## License
 
-[MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)
+[MIT](../../../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

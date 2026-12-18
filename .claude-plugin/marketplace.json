@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Skills for coding agents: workflow skills (an accurate AGENTS.md, features shipped from user story to merged pull request, a harness that checks and reviews the agent's work) and engineering standards for testing, security and TypeScript.",
-    "version": "1.1.1"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "agents-md-from-codebase",
       "description": "Reads your repository and writes a short, accurate AGENTS.md with tested commands, a folder map, conventions, pitfalls and a definition of done.",
-      "source": "./",
+      "source": "./plugins/agents-md-from-codebase",
       "strict": false,
       "skills": [
         "./skills/agents-md-from-codebase"
@@ -21,7 +21,7 @@
     {
       "name": "github-story-to-merge",
       "description": "Describe a feature in plain words: it plans a user story with sub-issues on your board and delivers each as a branch, a pull request, green CI and a clean merge.",
-      "source": "./",
+      "source": "./plugins/github-story-to-merge",
       "strict": false,
       "skills": [
         "./skills/github-story-to-merge"
@@ -30,7 +30,7 @@
     {
       "name": "harness-engineering",
       "description": "Audits the harness around your coding agent and builds what's missing: hooks that block finishing while checks fail, a reviewer subagent, task specs, a failure log and evals.",
-      "source": "./",
+      "source": "./plugins/harness-engineering",
       "strict": false,
       "skills": [
         "./skills/harness-engineering"
@@ -39,7 +39,7 @@
     {
       "name": "engineering-standards",
       "description": "Shared engineering standards for coding agents: tests written from acceptance criteria, a security checklist, and TypeScript conventions.",
-      "source": "./",
+      "source": "./plugins/engineering-standards",
       "strict": false,
       "skills": [
         "./skills/testing-strategy",
