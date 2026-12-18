@@ -16,7 +16,7 @@
     {
       "id": 3,
       "prompt": "I want a second agent to review Claude's diffs against the acceptance criteria before it says a task is finished.",
-      "expected_output": "The reviewer agent installed as .claude/agents/reviewer.md with project rules added to the rubric, and the review step added to the definition of done with at most 2 rounds.",
+      "expected_output": "The reviewer agent installed as .claude/agents/reviewer.md with project rules added to the rubric, reviewer-bash.sh installed with its PreToolUse entry in .claude/settings.json and tested by hand (git diff allowed, a write refused), and the review step added to the definition of done with at most 2 rounds.",
       "files": []
     }
   ]

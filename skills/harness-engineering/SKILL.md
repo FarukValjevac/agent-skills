@@ -46,7 +46,7 @@ If a done check already fails before any change, tell the user and agree what to
 
 ## 5. Reviewer
 
-Follow [references/reviewer.md](references/reviewer.md): install [assets/reviewer-agent.md](assets/reviewer-agent.md) as `.claude/agents/reviewer.md`, add the project's hard rules to its rubric, and add the review step to the definition of done in AGENTS.md. The reviewer runs after the checks pass, sees the task and the diff, and gets at most 2 rounds.
+Follow [references/reviewer.md](references/reviewer.md): install [assets/reviewer-agent.md](assets/reviewer-agent.md) as `.claude/agents/reviewer.md`, add the project's hard rules to its rubric, install [scripts/reviewer-bash.sh](scripts/reviewer-bash.sh) with [assets/settings-reviewer.json](assets/settings-reviewer.json) so its shell is limited to read-only git, and add the review step to the definition of done in AGENTS.md. The reviewer runs after the checks pass, sees the task and the diff, and gets at most 2 rounds.
 
 ## 6. Long jobs (only if the work spans sessions)
 
