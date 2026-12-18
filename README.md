@@ -14,12 +14,12 @@ There are two kinds:
 
 | Skill | Kind | Claude Code plugin (this repo) | Agensi |
 |---|---|---|---|
-| agents-md-from-codebase | Workflow | `agents-md-from-codebase@agent-skills` | [AGENTS.md Generator](https://www.agensi.io/skills/agents-md-generator-accurate-instructions-for-ai-agents) (free) |
-| github-story-to-merge | Workflow | `github-story-to-merge@agent-skills` | [GitHub Story to Merge](https://www.agensi.io/skills/github-story-to-merge-from-feature-idea-to-merged-prs) (free) |
-| harness-engineering | Workflow | `harness-engineering@agent-skills` | [Coding Agent Guardrails](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals) (free) |
-| testing-strategy | Standard | `engineering-standards@agent-skills` | not listed |
-| security-baseline | Standard | `engineering-standards@agent-skills` | not listed |
-| stack-typescript | Standard | `engineering-standards@agent-skills` | not listed |
+| agents-md-from-codebase | Workflow | `agents-md-from-codebase@faruk-agent-skills` | [AGENTS.md Generator](https://www.agensi.io/skills/agents-md-generator-accurate-instructions-for-ai-agents) (free) |
+| github-story-to-merge | Workflow | `github-story-to-merge@faruk-agent-skills` | [GitHub Story to Merge](https://www.agensi.io/skills/github-story-to-merge-from-feature-idea-to-merged-prs) (free) |
+| harness-engineering | Workflow | `harness-engineering@faruk-agent-skills` | [Coding Agent Guardrails](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals) (free) |
+| testing-strategy | Standard | `engineering-standards@faruk-agent-skills` | not listed |
+| security-baseline | Standard | `engineering-standards@faruk-agent-skills` | not listed |
+| stack-typescript | Standard | `engineering-standards@faruk-agent-skills` | not listed |
 
 All of them can also be copied in by hand (see [Installation](#installation)). Agensi creator page: [agensi.io/creators/davidoff](https://www.agensi.io/creators/davidoff).
 
@@ -63,12 +63,12 @@ Add this repository as a marketplace once, then install what you want:
 /plugin marketplace add FarukValjevac/agent-skills
 
 # workflow skills, one plugin each
-/plugin install agents-md-from-codebase@agent-skills
-/plugin install github-story-to-merge@agent-skills
-/plugin install harness-engineering@agent-skills
+/plugin install agents-md-from-codebase@faruk-agent-skills
+/plugin install github-story-to-merge@faruk-agent-skills
+/plugin install harness-engineering@faruk-agent-skills
 
 # engineering standards, all three in one plugin
-/plugin install engineering-standards@agent-skills
+/plugin install engineering-standards@faruk-agent-skills
 ```
 
 Releases are tagged `vX.Y.Z`.

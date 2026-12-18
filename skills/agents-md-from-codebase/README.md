@@ -34,7 +34,7 @@ In Claude Code, from the [agent-skills](../../README.md) marketplace:
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
-/plugin install agents-md-from-codebase@agent-skills
+/plugin install agents-md-from-codebase@faruk-agent-skills
 ```
 
 Or copy this folder into `~/.claude/skills/agents-md-from-codebase` (all projects) or `.claude/skills/agents-md-from-codebase` (one project). See the [main README](../../README.md#installation) for other agents.

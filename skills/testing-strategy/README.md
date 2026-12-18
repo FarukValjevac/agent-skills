@@ -27,7 +27,7 @@ In Claude Code, from the [agent-skills](../../README.md) marketplace (installs a
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
-/plugin install engineering-standards@agent-skills
+/plugin install engineering-standards@faruk-agent-skills
 ```
 
 Or copy this folder into `~/.claude/skills/testing-strategy` (all projects) or `.claude/skills/testing-strategy` (one project). See the [main README](../../README.md#installation) for other agents.
