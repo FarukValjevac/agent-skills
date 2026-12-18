@@ -13,4 +13,4 @@ jobs:
       - name: Check skill files and marketplace
         run: python3 .github/scripts/validate_skills.py
       - name: Lint shell scripts
-        run: shellcheck skills/*/scripts/*.sh
+        run: shellcheck plugins/*/skills/*/scripts/*.sh

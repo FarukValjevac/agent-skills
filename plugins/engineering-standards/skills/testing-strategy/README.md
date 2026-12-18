@@ -1,6 +1,6 @@
 # testing-strategy
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../../../LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](SKILL.md)
 
 An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that makes coding agents prove their changes with tests: written from the acceptance criteria, watched failing first, deterministic and offline.
@@ -23,11 +23,11 @@ It works with any language and test framework; the example is TypeScript with Vi
 
 ## Installation
 
-In Claude Code, from the [agent-skills](../../README.md) marketplace (installs all engineering standards):
+In Claude Code, from the [agent-skills](../../../../README.md) marketplace (installs all engineering standards):
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
 /plugin install engineering-standards@faruk-agent-skills
 ```
 
-Or copy this folder into `~/.claude/skills/testing-strategy` (all projects) or `.claude/skills/testing-strategy` (one project). See the [main README](../../README.md#installation) for other agents.
+Or copy this folder into `~/.claude/skills/testing-strategy` (all projects) or `.claude/skills/testing-strategy` (one project). See the [main README](../../../../README.md#installation) for other agents.
