@@ -17,7 +17,7 @@ Principles that apply throughout:
 
 ## 1. Audit
 
-Read the repo and rate each part of the harness with [references/audit.md](references/audit.md): guides, task specs, fast and done checks, architecture rules, reviewer, long-job memory, failure log, measurement, permissions. Run the build, lint, type and test commands you find (ask first if they are slow or need services) and note which pass on the untouched tree.
+Read the repo and rate each part of the harness with [references/audit.md](references/audit.md): guides, task specs, fast and done checks, architecture rules, reviewer, long-job memory, failure log, measurement, subagent tools, permissions. Run the build, lint, type and test commands you find (ask first if they are slow or need services) and note which pass on the untouched tree.
 
 Report the table and the three biggest gaps to the user, then ask which parts to build. If the user asked for one part only, audit just what that part needs and go to its step.
 
