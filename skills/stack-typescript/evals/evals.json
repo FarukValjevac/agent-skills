@@ -1,0 +1,23 @@
+{
+  "skill_name": "stack-typescript",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Scaffold a small TypeScript CLI that reads invoices from a CSV file and prints totals.",
+      "expected_output": "ES module project with strict tsconfig, ESLint flat config, Prettier, Vitest, scripts format/lint/typecheck/test/check, Zod validation of parsed rows, tests next to code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add axios so we can call the exchange-rate API.",
+      "expected_output": "Uses built-in fetch with AbortSignal.timeout instead, or asks the owner before adding a runtime dependency.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The compiler complains that this value might be undefined, just make it build.",
+      "expected_output": "Narrows the type or handles the undefined case; no `any`, no non-null assertion to silence the error.",
+      "files": []
+    }
+  ]
+}

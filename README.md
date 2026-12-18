@@ -24,6 +24,7 @@ You can install them there, or manually from the skills listed below (see [Insta
 | <img src="assets/logos/harness-engineering.png" width="40" alt=""><br>[harness-engineering](skills/harness-engineering/) | Audits the harness around your coding agent and builds what's missing: hooks that run your checks after every edit and block "done" while lint, types or tests fail, a reviewer subagent that checks the diff against the acceptance criteria, task specs, a failure log that turns repeated mistakes into rules, and an eval to measure what each part adds. | Background: [Harness-Lab](https://github.com/FarukValjevac/Harness-Lab) |
 | [testing-strategy](skills/testing-strategy/) | Makes the agent prove changes with tests: written from the acceptance criteria and seen failing first, deterministic and offline, and never weakened to get to green. Part of the `engineering-standards` plugin. | |
 | [security-baseline](skills/security-baseline/) | A security checklist the agent applies while writing code and when reviewing a diff: secrets, input validation, tenant access checks, dependencies, logs, network. Anything it cannot meet is raised for your approval, never skipped. Part of the `engineering-standards` plugin. | |
+| [stack-typescript](skills/stack-typescript/) | Conventions for TypeScript on Node.js: project shape, scripts that match CI, strict ES modules, Zod at the boundaries, and which libraries to use or avoid. The project's own AGENTS.md wins where it differs. Part of the `engineering-standards` plugin. | |
 
 They work well together: the first tells the agent how your project is built and checked, the second how changes get from an idea to `main`, and the third makes sure the agent's work is checked and reviewed before it says it is done.
 
@@ -38,6 +39,7 @@ Each skill starts from one prompt in your own words, inside the repository you w
 | harness-engineering | "Audit the harness for this repo and build what's missing." | An audit of your agent setup, then check hooks, a reviewer subagent and the other missing parts, uncommitted, for you to review |
 | testing-strategy | "Fix: discounts over 100% are accepted." (loads whenever tests are written or reviewed) | A failing regression test first, then the fix, then the full suite green |
 | security-baseline | "Review this diff for security problems." (also loads when code touches secrets, input or access) | Findings per checklist item, with location and fix |
+| stack-typescript | "Scaffold a TypeScript CLI that parses invoices from CSV." | A strict ES module project whose `npm run check` matches CI |
 
 In Claude Code you can also call them directly: `/agents-md-from-codebase`, `/github-story-to-merge`, `/harness-engineering`.
 
@@ -85,6 +87,7 @@ The skills are plain Markdown and shell scripts. For agents that support the Age
 │   ├── github-story-to-merge/     # SKILL.md, README.md, scripts/, references/, evals/
 │   ├── harness-engineering/       # SKILL.md, README.md, scripts/, assets/, references/, evals/
 │   ├── security-baseline/         # SKILL.md, README.md, evals/ (plugin: engineering-standards)
+│   ├── stack-typescript/          # SKILL.md, README.md, evals/ (plugin: engineering-standards)
 │   └── testing-strategy/          # SKILL.md, README.md, evals/ (plugin: engineering-standards)
 ├── .claude-plugin/
 │   └── marketplace.json           # makes the repo installable with /plugin
