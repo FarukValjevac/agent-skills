@@ -1,8 +1,8 @@
-<img src="../../../../assets/logos/github-story-to-merge.png" width="80" alt="">
+<img src="../../assets/logos/github-story-to-merge.png" width="80" alt="">
 
 # github-story-to-merge
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../../../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](SKILL.md)
 
 An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that takes a feature from user story to merged code on GitHub, the way a disciplined team works: small issues, one branch each, reviewed pull requests, green CI and nothing left behind.
@@ -88,14 +88,14 @@ Pull requests opened by bots such as Dependabot are skipped. It holds people to 
 
 ## Installation
 
-In Claude Code, from the [agent-skills](../../../../README.md) marketplace:
+In Claude Code, from the [agent-skills](../../README.md) marketplace:
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
 /plugin install github-story-to-merge@faruk-agent-skills
 ```
 
-Or copy this folder into `~/.claude/skills/github-story-to-merge` (all projects) or `.claude/skills/github-story-to-merge` (one project). See the [main README](../../../../README.md#installation) for other agents.
+Or copy this folder into `~/.claude/skills/github-story-to-merge` (all projects) or `.claude/skills/github-story-to-merge` (one project). See the [main README](../../README.md#installation) for other agents.
 
 It is also listed for free on Agensi: [GitHub Story to Merge: From Feature Idea to Merged PRs](https://www.agensi.io/skills/github-story-to-merge-from-feature-idea-to-merged-prs). Install it there with one click, or manually as above.
 
@@ -182,9 +182,9 @@ scripts/close-story.sh <owner>/<repo> <board-owner> <project-number> <story-numb
 
 ## Related
 
-- [agents-md-from-codebase](../../../agents-md-from-codebase/skills/agents-md-from-codebase/): writes an accurate `AGENTS.md`, so the agent knows your project's commands and conventions before it starts.
+- [agents-md-from-codebase](../agents-md-from-codebase/): writes an accurate `AGENTS.md`, so the agent knows your project's commands and conventions before it starts.
 - [Write-up on faruk-valjevac.at](https://www.faruk-valjevac.at/work/github-story-to-merge/): the problem, the decisions behind the skill and what came out of it.
 
 ## License
 
-[MIT](../../../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)
+[MIT](../../LICENSE) © Faruk Valjevac · [faruk-valjevac.at](https://faruk-valjevac.at)

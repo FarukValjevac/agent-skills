@@ -1,8 +1,7 @@
 # AGENTS.md
 
-agent-skills holds skills for coding agents in the Agent Skills format. Each plugin is a folder under `plugins/`
-holding one or more skills; each skill is a folder with a `SKILL.md` the agent loads when a request fits, plus
-references, shell scripts and assets it uses when a step needs them. There is no build and no package; the
+agent-skills holds skills for coding agents in the Agent Skills format. Each skill is a folder with a `SKILL.md`
+the agent loads when a request fits, plus references, shell scripts and assets it uses when a step needs them. There is no build and no package; the
 repository is installable as a Claude Code plugin marketplace.
 
 ## Commands
@@ -10,27 +9,27 @@ repository is installable as a Claude Code plugin marketplace.
 | Task | Command |
 |---|---|
 | Skill check (front matter, names, links, marketplace), as CI | `python3 .github/scripts/validate_skills.py` |
-| Shell lint, as CI | `shellcheck plugins/*/skills/*/scripts/*.sh` |
-| Try a script | run it without arguments for its usage; hook scripts read a JSON event on stdin: `echo '{"session_id": "test", "tool_name": "Bash", "tool_input": {"command": "ls"}}' \| CLAUDE_PROJECT_DIR=<test-project> sh plugins/harness-engineering/skills/harness-engineering/scripts/run-checks.sh fast` |
+| Shell lint, as CI | `shellcheck skills/*/scripts/*.sh` |
+| Try a script | run it without arguments for its usage; hook scripts read a JSON event on stdin: `echo '{"session_id": "test", "tool_name": "Bash", "tool_input": {"command": "ls"}}' \| CLAUDE_PROJECT_DIR=<test-project> sh skills/harness-engineering/scripts/run-checks.sh fast` |
 
 There are no unit tests. A change to a script is tested by running it by hand, on a passing and a failing case.
 
 ## Layout
 
-- `plugins/<plugin>/skills/<skill>/`: every skill lives in the folder of the plugin that installs it. One folder
-  per plugin, one marketplace entry per plugin folder. A workflow skill is its own plugin, so its plugin and skill
-  share a name (`plugins/harness-engineering/skills/harness-engineering/`).
+- `skills/`: everything installable. Each folder in it is one plugin of the same name, and is either
+  - a single skill: `skills/<skill>/SKILL.md`, or
+  - a bundle: `skills/<bundle>/README.md` plus one folder per skill, `skills/<bundle>/<skill>/SKILL.md`.
 - `<skill>/SKILL.md`: what the agent loads. Front matter `name` (equals the skill folder) and `description`.
 - `<skill>/references/`: details a step links to. `scripts/`: POSIX shell. `assets/`: files copied into the
   user's project. `README.md`: for people. `evals/evals.json`: test prompts in the skill-creator format.
-- `plugins/agents-md-from-codebase/`: writes an AGENTS.md from a codebase.
-- `plugins/github-story-to-merge/`: user story, sub-issues, board, branch, pull request, merge, cleanup.
-- `plugins/harness-engineering/`: audits and builds the harness: check hooks (`scripts/run-checks.sh`), reviewer
+- `skills/agents-md-from-codebase/`: writes an AGENTS.md from a codebase.
+- `skills/github-story-to-merge/`: user story, sub-issues, board, branch, pull request, merge, cleanup.
+- `skills/harness-engineering/`: audits and builds the harness: check hooks (`scripts/run-checks.sh`), reviewer
   subagent, task specs, failure log, evals.
-- `plugins/engineering-standards/`: `testing-strategy`, `security-baseline`, `stack-typescript`, installed together.
-  Not on Agensi; the README keeps workflow skills and standards apart. A new standard goes in its `skills/`.
-- `.claude-plugin/marketplace.json`: one entry per plugin folder, `source` `./plugins/<plugin>`, `skills` listing
-  every skill folder inside it; the skill check fails on any mismatch.
+- `skills/engineering-standards/`: bundle of `testing-strategy`, `security-baseline`, `stack-typescript`. Not on
+  Agensi; the README keeps workflow skills and standards apart. A new standard goes in this folder.
+- `.claude-plugin/marketplace.json`: one entry per folder in `skills/`, `source` `./`, `skills` listing the skill
+  folder (or every skill folder of a bundle); the skill check fails on any mismatch.
 - `.github/scripts/validate_skills.py`, `.github/workflows/validate.yml`: CI.
 - `assets/`: logos and the social preview image.
 

@@ -12,7 +12,7 @@
     {
       "name": "agents-md-from-codebase",
       "description": "Reads your repository and writes a short, accurate AGENTS.md with tested commands, a folder map, conventions, pitfalls and a definition of done.",
-      "source": "./plugins/agents-md-from-codebase",
+      "source": "./",
       "strict": false,
       "skills": [
         "./skills/agents-md-from-codebase"
@@ -21,7 +21,7 @@
     {
       "name": "github-story-to-merge",
       "description": "Describe a feature in plain words: it plans a user story with sub-issues on your board and delivers each as a branch, a pull request, green CI and a clean merge.",
-      "source": "./plugins/github-story-to-merge",
+      "source": "./",
       "strict": false,
       "skills": [
         "./skills/github-story-to-merge"
@@ -30,7 +30,7 @@
     {
       "name": "harness-engineering",
       "description": "Audits the harness around your coding agent and builds what's missing: hooks that block finishing while checks fail, a reviewer subagent, task specs, a failure log and evals.",
-      "source": "./plugins/harness-engineering",
+      "source": "./",
       "strict": false,
       "skills": [
         "./skills/harness-engineering"
@@ -39,12 +39,12 @@
     {
       "name": "engineering-standards",
       "description": "Shared engineering standards for coding agents: tests written from acceptance criteria, a security checklist, and TypeScript conventions.",
-      "source": "./plugins/engineering-standards",
+      "source": "./",
       "strict": false,
       "skills": [
-        "./skills/testing-strategy",
-        "./skills/security-baseline",
-        "./skills/stack-typescript"
+        "./skills/engineering-standards/testing-strategy",
+        "./skills/engineering-standards/security-baseline",
+        "./skills/engineering-standards/stack-typescript"
       ]
     }
   ]

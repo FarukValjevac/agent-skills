@@ -1,6 +1,6 @@
 # stack-typescript
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../../../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../../LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](SKILL.md)
 
 An [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) with conventions for TypeScript on Node.js: project shape, the scripts CI runs, code rules and which libraries to use.
@@ -22,11 +22,11 @@ Without conventions, agents mix module systems, add a new HTTP client per featur
 
 ## Installation
 
-In Claude Code, from the [agent-skills](../../../../README.md) marketplace (installs all engineering standards):
+In Claude Code, from the [agent-skills](../../../README.md) marketplace (installs all engineering standards):
 
 ```
 /plugin marketplace add FarukValjevac/agent-skills
 /plugin install engineering-standards@faruk-agent-skills
 ```
 
-Or copy this folder into `~/.claude/skills/stack-typescript` (all projects) or `.claude/skills/stack-typescript` (one project). See the [main README](../../../../README.md#installation) for other agents.
+Or copy this folder into `~/.claude/skills/stack-typescript` (all projects) or `.claude/skills/stack-typescript` (one project). See the [main README](../../../README.md#installation) for other agents.
