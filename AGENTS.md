@@ -23,6 +23,8 @@ There are no unit tests. A change to a script is tested by running it by hand, o
 - `skills/github-story-to-merge/`: user story, sub-issues, board, branch, pull request, merge, cleanup.
 - `skills/harness-engineering/`: audits and builds the harness: check hooks (`scripts/run-checks.sh`), reviewer
   subagent, task specs, failure log, evals.
+- `skills/testing-strategy/`, `skills/security-baseline/`, `skills/stack-typescript/`: engineering standards, one
+  plugin `engineering-standards`. Not on Agensi; the README keeps workflow skills and standards apart.
 - `.claude-plugin/marketplace.json`: lists every skill; the skill check fails on a skill that is missing here.
 - `.github/scripts/validate_skills.py`, `.github/workflows/validate.yml`: CI.
 - `assets/`: logos and the social preview image.
