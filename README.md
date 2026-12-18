@@ -34,37 +34,13 @@ Install only the plugins you want. For other agents, manual copies and Agensi, s
 
 Each one starts from a prompt in your own words, inside the repository you want to work on. In Claude Code you can also call it by name, for example `/harness-engineering`.
 
+| Skill | What it does | Example prompt | What you get |
+|---|---|---|---|
+| <a id="agents-md-from-codebase"></a><img src="assets/logos/agents-md-from-codebase.png" width="40" alt=""><br>[agents-md-from-codebase](skills/agents-md-from-codebase/)<br>[Write-up](https://www.faruk-valjevac.at/work/agents-md-from-codebase/) · [Agensi](https://www.agensi.io/skills/agents-md-generator-accurate-instructions-for-ai-agents) | Reads your repository and writes a short, accurate `AGENTS.md`: tested commands, a folder map, conventions, known pitfalls and a definition of done. Refreshes an existing one instead of starting over. | "Write an AGENTS.md for this project." | A tested `AGENTS.md`, uncommitted, for you to review |
+| <a id="github-story-to-merge"></a><img src="assets/logos/github-story-to-merge.png" width="40" alt=""><br>[github-story-to-merge](skills/github-story-to-merge/)<br>[Write-up](https://www.faruk-valjevac.at/work/github-story-to-merge/) · [Agensi](https://www.agensi.io/skills/github-story-to-merge-from-feature-idea-to-merged-prs) | Describe a feature in plain words and it takes it from user story to merged code on GitHub: sub-issues in sprints on a project board, one branch per issue, prefixed commits, a pull request that closes the issue, green CI, squash merge, ticked acceptance criteria and no leftover branches. | "Plan this as a user story on our project board and stop at the pull requests: customers can export invoices as CSV." | A user story with sub-issues on the board, then one branch and pull request per sub-issue, up to where you said to stop |
+| <a id="harness-engineering"></a><img src="assets/logos/harness-engineering.png" width="40" alt=""><br>[harness-engineering](skills/harness-engineering/)<br>[Background](https://github.com/FarukValjevac/Harness-Lab) · [Agensi](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals) | Audits the harness around your coding agent and builds what's missing: hooks that run your checks after every edit and block "done" while lint, types or tests fail, a reviewer subagent that checks the diff against the acceptance criteria, task specs, a failure log that turns repeated mistakes into rules, and an eval to measure what each part adds. | "Audit the harness for this repo and build what's missing." | An audit of your agent setup, then check hooks, a reviewer subagent and the other missing parts, uncommitted, for you to review |
+
 They work well together: the first tells the agent how your project is built and checked, the second takes changes from an idea to `main`, and the third makes sure the agent's work is checked and reviewed before it says it is done.
-
-### agents-md-from-codebase
-
-<img src="assets/logos/agents-md-from-codebase.png" width="48" alt="">
-
-Reads your repository and writes a short, accurate `AGENTS.md`: tested commands, a folder map, conventions, known pitfalls and a definition of done. Refreshes an existing one instead of starting over.
-
-- **Try:** "Write an AGENTS.md for this project."
-- **You get:** a tested `AGENTS.md`, uncommitted, for you to review.
-- **More:** [README](skills/agents-md-from-codebase/) · [write-up: problem, decisions, results](https://www.faruk-valjevac.at/work/agents-md-from-codebase/) · [Agensi: AGENTS.md Generator](https://www.agensi.io/skills/agents-md-generator-accurate-instructions-for-ai-agents)
-
-### github-story-to-merge
-
-<img src="assets/logos/github-story-to-merge.png" width="48" alt="">
-
-Describe a feature in plain words and it takes it from user story to merged code on GitHub: sub-issues in sprints on a project board, one branch per issue, prefixed commits, a pull request that closes the issue, green CI, squash merge, ticked acceptance criteria and no leftover branches.
-
-- **Try:** "Plan this as a user story on our project board and stop at the pull requests: customers can export invoices as CSV."
-- **You get:** a user story with sub-issues on the board, then one branch and pull request per sub-issue, up to where you said to stop.
-- **More:** [README](skills/github-story-to-merge/) · [write-up: problem, decisions, results](https://www.faruk-valjevac.at/work/github-story-to-merge/) · [Agensi: GitHub Story to Merge](https://www.agensi.io/skills/github-story-to-merge-from-feature-idea-to-merged-prs)
-
-### harness-engineering
-
-<img src="assets/logos/harness-engineering.png" width="48" alt="">
-
-Audits the harness around your coding agent and builds what's missing: hooks that run your checks after every edit and block "done" while lint, types or tests fail, a reviewer subagent that checks the diff against the acceptance criteria, task specs, a failure log that turns repeated mistakes into rules, and an eval to measure what each part adds.
-
-- **Try:** "Audit the harness for this repo and build what's missing."
-- **You get:** an audit of your agent setup, then check hooks, a reviewer subagent and the other missing parts, uncommitted, for you to review.
-- **More:** [README](skills/harness-engineering/) · [background: Harness-Lab](https://github.com/FarukValjevac/Harness-Lab) · [Agensi: Coding Agent Guardrails](https://www.agensi.io/skills/coding-agent-guardrails-checks-reviewer-evals)
 
 ## Engineering standards
 
